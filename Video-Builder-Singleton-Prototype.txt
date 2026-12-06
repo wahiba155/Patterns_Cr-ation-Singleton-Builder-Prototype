@@ -1,0 +1,1452 @@
+donc comme je disais donc nous avons dit qu'en fait il y a trois catégories design patterns donc les catégories donc
+0:1313 secondesil y a la catégorie création catégorie structure et catégorie comportement la catégorie création
+0:2020 secondesc'était des patates qui montrent la façon les bonnes pratiques on va dire à utiliser pour instancier les objets
+0:2626 secondescomment créer les instances alors dans ces paternes il y a des patterns qui sont quasiment utilisés partout donc
+0:3535 secondesbon dans la démonte la démonstration d'aujourd'hui donc je vais m'arrêter sur le pattern Singleton alors quoi que
+0:4242 secondesc'est un patin qui est très simple mais il faut le connaître il faut savoir le manipuler il faut savoir les circonstances et les contraintes liées à ce pattern
+0:5151 secondeset en même temps je vais j'aurai l'occasion donc de de parler donc de du pattern Builder là on l'utilise beaucoup
+0:5959 secondesdonc ce pattern là dans la démonstration d'aujourd'hui également et également donc je vais donc dans la
+1:091 minute et 9 secondesdémo on va essayer de voir aussi la possibilité de faire la possibilité donc je vais aussi passer sur le pattern
+1:171 minute et 17 secondesprototype aussi donc voir comment comment on fait comment l'utiliser et comment
+1:251 minute et 25 secondesl'implémenter
+1:271 minute et 27 secondes[Musique]
+1:281 minute et 28 secondeset donc ce qui fait que la démonstration d'aujourd'hui donc ça va être en quelque sorte c'est toujours je vais continuer à faire les rappels de des conseils
+1:361 minute et 36 secondesfondamentaux de l'orienté objet et donc je vais introduire au fur et à mesure quelque part et quelques bonnes pratiques à utiliser à ce niveau là bon
+1:451 minute et 45 secondesaprès par la suite on aura l'occasion de revenir sur les paternes de type structure donc je vous rappelle les paternes de type structure c'est des
+1:521 minute et 52 secondespatterns qui montrent la façon avec laquelle on va connecter les classes ou bien on va connecter les objets de façon à ce
+2:002 minutesque les connexions soient indépendantes des évolutions futures et après les paternes comportement c'est des paternes qui montrent la manière
+2:092 minutes et 9 secondesavec laquelle les objets vont interagir l'interaction entre les objets pour réaliser une opération toujours donc dans ce paternel nous avons étudié un
+2:182 minutes et 18 secondesseul patin qui est le patron stratégique voilà donc c'est juste pour le contexte alors maintenant
+2:252 minutes et 25 secondesau niveau de au niveau de notre façon de travailler alors ici donc j'ai pas trop m'attarder
+2:342 minutes et 34 secondessur les slides donc je vais directement passer sur des démonstrations comme ça vous allez profiter mieux un peu on va
+2:412 minutes et 41 secondesdire des explications et quand il le faut à chaque fois je reviens vers les slides pour vous montrer notamment les
+2:482 minutes et 48 secondesdiagrammes les diagrammes du design patin
+2:572 minutes et 57 secondesest-ce que c'est bon c'est ok alors qu'est-ce qu'on va faire alors
+3:063 minutes et 6 secondesj'ai préparé donc on va essayer de travailler sur un scénario bon alors le scénario donc pour
+3:153 minutes et 15 secondess'inscrire dans la continuité de ce que nous avons fait la dernière fois donc je vais donc créer un nouveau projet donc
+3:223 minutes et 22 secondescarrément un nouveau projet donc un projet mai 20
+3:313 minutes et 31 secondesque je vais appeler donc toujours c'est synthèse de design par de synthèse design
+3:403 minutes et 40 secondespattern par terre
+3:503 minutes et 50 secondespartout par exemple alors le groupe ID c'est je vais utiliser donc net
+3:593 minutes et 59 secondeset je laisse le reste par défaut je crée un simple projet M20
+4:084 minutes et 8 secondesvoilà une simple application Java alors dans cette application là donc je vais toujours revenir sur supposons je veux créer une application
+4:164 minutes et 16 secondesqui permet de gérer des comptes bancaires donc on va rester toujours dans le même contexte pour nous donner l'occasion de rappeler
+4:234 minutes et 23 secondesquelques quelques concepts que qu'on a eu pas l'occasion de traiter la dernière fois donc je vais créer un package que
+4:304 minutes et 30 secondesje vais appeler modèle dans lequel je vais créer une classe qui
+4:374 minutes et 37 secondesest Bank à Kant comme la dernière fois alors pour moi c'est une charte ici donc je
+4:464 minutes et 46 secondesvais choisir un id de diplôme bon c'est juste pour des raisons pédagogiques comme et après on peut
+4:544 minutes et 54 secondeschanger donc à 40 à 40 se dispose d'un d'une balance
+5:055 minutes et 5 secondesun solde chaque compte a une devise
+5:165 minutes et 16 secondeset chaque compte un type quand
+5:275 minutes et 27 secondesun statut un état la compte us
+5:395 minutes et 39 secondesvoilà alors ça c'est des types énumérés on va les créer un type énuméré
+5:475 minutes et 47 secondesdans le même package alors pour les types de compte donc je vais utiliser deux types de compte que à 40
+5:575 minutes et 57 secondeset Céline à
+6:066 minutes et 6 secondeset pour le statut également c'est un type numérique un type numérique
+6:136 minutes et 13 secondesalors ici donc le statut se perd soit cruauté par exemple activer
+6:226 minutes et 22 secondeset après suspendre ou bien
+6:326 minutes et 32 secondesvoilà ça c'est la classe que nous avons créé et après par la suite bon ici donc bien sûr on est toujours bon on est dans
+6:426 minutes et 42 secondesle pâté parce que fait quand vous étudiez les patins l'objectif c'est d'implémenter les paternes donc on oublie un peu l'ombre qu'on oublie un
+6:506 minutes et 50 secondespeu tout ça en fait après du Mania classique on a besoin de générer les guides
+7:017 minutes et 1 secondeon a besoin ensuite de générer les setters ensuite on a besoin d'un constructeur
+7:097 minutes et 9 secondessans paramètres et un constructeur avec paramètres alors tout ça code généré
+7:217 minutes et 21 secondesun constructeur sans paramètre alors bien sûr donc je vous rappelle que ça c'est des raccourcis sur intelligés mais sinon vous avez ici générer voilà
+7:297 minutes et 29 secondestout simplement générer et là vous avez quasiment la même chose ici alors ça c'est les éléments classiques
+7:377 minutes et 37 secondesbon souvent comme je disais la dernière fois donc parfois vous avez besoin de la méthode to string s'il le faut ça peut
+7:447 minutes et 44 secondesêtre utile voilà alors ça c'est globalement c'est notre objet qu'on va manipuler alors
+7:537 minutes et 53 secondespour le moment donc je vais partir sur dans mon application supposons je vais créer la couche repositorée dans laquelle je vais gérer
+8:008 minutesdes comptes c'est donc je vais pas utiliser de base de données mais je vais créer un ce package que je vais appeler repository
+8:098 minutes et 9 secondesalors ici donc je suppose que je vais dans ce repository je vais créer une interface que je vais appeler à 40
+8:188 minutes et 18 secondesrepository dans laquelle je vais définir quelques
+8:278 minutes et 27 secondesquelques méthodes alors j'ai besoin d'une méthode qui permet de faire un sac
+8:358 minutes et 35 secondeson va lui donner à 40 240 comme paramètre il retourne 240 j'aurais
+8:438 minutes et 43 secondesbesoin d'une méthode find all liste qui permet de retourner 20 à 40
+8:498 minutes et 49 secondesque je vais appeler Findrol j'aurais besoin d'une méthode qui permet
+8:568 minutes et 56 secondesde retourner un compte by id find je vais l'appeler find bye
+9:069 minutes et 6 secondesalors ici le je vais alors généralement
+9:149 minutes et 14 secondessi on respecte un peu les normes donc find find donc au lieu de retourner un compte plutôt on va retourner il y a un
+9:239 minutes et 23 secondestype qui a été introduit dans Java c'est option c'est très pratique alors optionnel de 240
+9:319 minutes et 31 secondesc'est d'ailleurs c'est ce qu'on utilise dans Spring data c'est-à-dire vous retourne un objet optionnel ça peut être il peut contenir soit un compte soit
+9:389 minutes et 38 secondesrien donc parce qu'en fait quand on fait finit donc il se peut que le corps n'existe pas généralement quand vous
+9:469 minutes et 46 secondescherchez quelque chose ils vont qui ne pourrait pas exister et il va donc le meilleur façon c'est d'utiliser le type
+9:539 minutes et 53 secondesopen c'est un type générique alors ici donc je vais j'ai besoin de faire une recherche je vais faire
+10:0110 minutes et 1 secondeune liste la méthode je vais l'appeler search
+10:1010 minutes et 10 secondesalors sur chercher les comptes je peux les
+10:1610 minutes et 16 secondeschercher par des plusieurs critères et dans ce cas-là donc je peux utiliser comme paramètre le type le type
+10:2410 minutes et 24 secondesprédicate c'est donc je vais utiliser prix des Kate de Brink account ici
+10:3210 minutes et 32 secondesprédicate alors après donc à chaque fois que j'appelle la méthode je peux lui transmettre les voilà le prix des cas je
+10:4010 minutes et 40 secondesvous rappelle que prédicate j'avais déjà parlé de ça donc c'est une interface qui contient une méthode test on va lui donner l'objet à 40 et une veine
+10:4910 minutes et 49 secondesretourner c'est oui ou bien non c'est-à-dire voilà donc c'est un peu ça ce qu'on va faire et après j'ai besoin d'une méthode
+10:5710 minutes et 57 secondesC et plutôt update la méthode je vais l'appeler
+11:1011 minutes et 10 secondeset j'ai besoin d'une méthode bon pas de paramètres Voide
+11:2511 minutes et 25 secondesalors ça c'est une interface donc ici donc je vais l'implémenter je vais faire une simple implantation
+11:3311 minutes et 33 secondesdonc je vais utiliser donc alt entrée et après je vais implémenter cette interface je vais l'appeler à quand
+11:4111 minutes et 41 secondesrepositoire implémentation je redéfinis les méthodes voilà alors je redéfinis
+11:4811 minutes et 48 secondesles méthodes et ici donc je vais voilà alors ici ce que je vais faire donc je vais supposer que les comptes on va les
+11:5711 minutes et 57 secondesstocker dans une collection de type de type map
+12:0512 minutes et 5 secondesalors map alors la clé si le Heidi qui est de diplôme et la valeur c'est 240
+12:1812 minutes et 18 secondes= new hop alors je vais également ajouter un attribut parce qu'en fait ici j'ai
+12:2612 minutes et 26 secondesbesoin de faire un auto incrément pour les comptes donc ici dans mon repositoris je vais supposer que j'ai un
+12:3412 minutes et 34 secondes[Musique]
+12:4212 minutes et 42 secondesle nombre de comptes alors des parallégal à zéro et après à chaque fois on va l'incrémenter alors justement c'est ce qu'on va faire
+12:5012 minutes et 50 secondesici donc à chaque fois que je vais créer un compte donc j'ai besoin d'abord de déterminer à 40 Heidi
+13:0013 minutes= + + comme ça j'ai un incrément et je vais le
+13:1113 minutes et 11 secondesdéfinir account.7 ID 7 à 40 ID 2 à 4 id
+13:2013 minutes et 20 secondeset je vais l'ajouter à pour un put donc c'est à 40 Heidi comme
+13:2913 minutes et 29 secondesclé et la valeur c'est 240 voilà et je vais retourner l'objet que
+13:3613 minutes et 36 secondesj'ai créé c'est un pour retourner find all donc je vais retourner directement banque à 40 Maps
+13:4613 minutes et 46 secondespour un value ça c'est les valeurs et je vais utiliser donc je vais faire le parce que value c'est le type collection donc il faut le transformer
+13:5413 minutes et 54 secondesen liste voilà alors ici pour le cas de account donc je vais
+14:0114 minutes et 1 secondechercher un compte donc à 40 = à 40 repositori banque
+14:0914 minutes et 9 secondespoint er if normalement account
+14:1714 minutes et 17 secondes= nul dans ce cas là je vais retourner
+14:3214 minutes et 32 secondeset sinon elle
+14:4114 minutes et 41 secondesje vais retourner option
+14:5114 minutes et 51 secondesc'est parfait et ici donc j'ai besoin de faire ici search alors pour se donc je vais aller vers
+14:5914 minutes et 59 secondesbanque pour un filter
+15:1015 minutes et 10 secondesje vais filtrer par rapport à auprès des cas alors maintenant pour le moment je connais pas le prix des cas et après je vais faire collecte
+15:1815 minutes et 18 secondesje filtre par rapport au prix des cas et ici donc pour retourner faire donc je
+15:2415 minutes et 24 secondesvais utiliser simplement Bank account.put la clé c'est A4
+15:3215 minutes et 32 secondespoint à Quentin et la valeur c'est un CAC 40 c'est là qu'en tout cas ça c'est
+15:4015 minutes et 40 secondesupdate et ici donc voilà donc je vais retourner 240
+15:5015 minutes et 50 secondeset dans des lait donc je vais utiliser tout simplement je vais supprimer tout simplement le
+16:0116 minutes et 1 secondecompte sachant qu'on a dit la clé voilà donc ça c'est une simple implémentation et je vais ajouter une
+16:0916 minutes et 9 secondesméthode de pour remplir avec des données aléatoires comme la dernière fois je vais appeler
+16:2416 minutes et 24 secondesalors dans laquelle je vais faire tout simplement une boucle fort égal à 1 jusqu'à 10 par exemple
+16:3116 minutes et 31 secondesje vais créer des comptes alors maintenant pour créer un compte nous avons pour le moment donc trois
+16:3916 minutes et 39 secondesfaçons à faire donc soit on utilise banque de façon de faire pour le moment donc à 40 = j'appelle new bank account c'est un
+16:4816 minutes et 48 secondesconstructeur sans paramètre et après je peux utiliser 24.7 voilà cette ID alors Heidi donc je n'ai
+16:5816 minutes et 58 secondespas besoin de le faire parce que il est auto incrémenté donc cette taille peut
+17:0517 minutes et 5 secondescette statue etc je définis cette cette ou tout simplement j'appelle new bang account avec les constructeurs avec
+17:1317 minutes et 13 secondesparamètres dans ce cas-là donc je mets des choses comme ça nulles et après je mets les valeurs etc donc ça c'est pas forcément
+17:2117 minutes et 21 secondesle constructeur avec paramètre quand vous avez beaucoup de paramètres ça devient un peu c'est pas forcément une bonne façon une bonne façon de faire
+17:3017 minutes et 30 secondeset la troisième façon de de créer l'objet essayer d'utiliser le pattern Builder donc justement ça serait
+17:3817 minutes et 38 secondesl'occasion de vous montrer comment implémenter le pattern Builder alors le pattern Builder dans la base c'est un des intestins qui fait qui est utilisé
+17:4717 minutes et 47 secondesquand on a besoin de construire des objets complexes c'est à dire construire des objets qui contient beaucoup d'attributs et en
+17:5517 minutes et 55 secondesfonction des cas donc les attributs changent etc donc c'est comme si je vous dis par exemple
+18:0118 minutes et 1 secondeje veux créer je veux créer une méthode qui permet de construire des véhicules alors ces véhicules ça peut être des
+18:0818 minutes et 8 secondesvoitures ça peut être des montres des des c'est-à-dire des bicyclettes ça peut
+18:1418 minutes et 14 secondesêtre des camions et donc après par la suite donc quand je veux construire par exemple
+18:2118 minutes et 21 secondesquand je vais construire la bicyclette elle-même il faut construire les roues il faut construire le c'est-à-dire la
+18:2918 minutes et 29 secondescarcasse etc etc carrosserie tout ça donc c'est à dire que vous allez pour construire par exemple une voiture il
+18:3718 minutes et 37 secondesfaudrait construire beaucoup de beaucoup de composants de la voiture alors donc quand on se vend on a on a un objet complexe dans lequel
+18:4518 minutes et 45 secondesil y a plusieurs parties de l'objet à construire donc l'utilisation de c'est pas pratique généralement le développeur
+18:5418 minutes et 54 secondesse perd donc il faudrait utiliser un pattern qui permet de faciliter en quelque sorte la création d'objets
+19:0119 minutes et 1 secondecomplexes et ce pattern Builder donc il est très très très répandu la majorité des ferments d'une manière générale
+19:0819 minutes et 8 secondespréfère le pattern Builder pour construire les objets et justement donc nous donc je vais vous montrer d'abord
+19:1619 minutes et 16 secondescomment construire une implémentation simple pour le cas par exemple de la classe account donc en quelque sorte j'ai
+19:2519 minutes et 25 secondesbesoin de faire quelque chose comme ça donc d'écrire banque account.build Builder par exemple.builder j'appelle
+19:3419 minutes et 34 secondespar exemple quelque chose comme voilà Builder point build
+19:4219 minutes et 42 secondeset après par le point build et après je peux ajouter des attributs par exemple Heidi c'est quoi la valeur pour
+19:5119 minutes et 51 secondescuire ainsi c'est quoi la valeur etc point point point point point et à la fin on va appeler build donc ça c'est
+19:5919 minutes et 59 secondesbien sûr vous vous le connaissez déjà parce que vous utilisez lamborg bon Lombok quand vous utilisez la notation Builder il ajoute automatiquement mais
+20:0620 minutes et 6 secondesbon ici donc l'objectif c'est de montrer comment l'implémenter alors pour un cas simple comme ça pour construire le pattern Builder
+20:1520 minutes et 15 secondesvoilà ce qu'on va faire donc on revient à la classe B et donc account on va ajouter une classe
+20:2220 minutes et 22 secondesinterne pour qui va être faite pour construire uniquement les comptes donc ça va être donc une classe une classe
+20:3020 minutes et 30 secondesstatique classe c'est une classe interne que je vais appeler à 40
+20:3920 minutes et 39 secondesBuilder donc ça c'est la fabrique soi-disant le
+20:4620 minutes et 46 secondesla classe qui va me permettre de construire ça alors bien sûr en fait à conte Builder qu'est-ce qu'il permet de
+20:5320 minutes et 53 secondesconstruire on va déclarer un objet de type 20 à 40 donc je veux construire un objet de type bunk account alors
+21:0021 minutesmaintenant je peux directement ici créer un objet de type new bang account c'est
+21:0721 minutes et 7 secondesà dire que à la fin quand j'utilise ACA compte Builder c'est qu'il va me retourner en objet
+21:1521 minutes et 15 secondesici par la suite donc j'ai besoin de d'ajouter les méthodes
+21:2421 minutes et 24 secondesalors les méthodes qui par exemple ici donc alors les méthodes ces méthodes là que je veux c'est-à-dire qui permettent de remplir les attributs de construire
+21:3321 minutes et 33 secondesles attributs les attributs de l'objet 240 alors ici comme ici pour le moment c'est design c'est des strings etc c'est
+21:4021 minutes et 40 secondesplus simple alors chaque méthode par exemple ici pour account ID vous allez créer une méthode qui retourne la
+21:4821 minutes et 48 secondesméthode il retourne à 40 Builder donc ça c'est le pattern c'est à dire que la méthode il retourne la même chose à 40 Builder et la méthode je vais l'appeler
+21:5721 minutes et 57 secondesà quand Heidi alors bien sûr acte Heidi il reçoit le Heidi
+22:0422 minutes et 4 secondeset qu'est-ce qu'il va faire tout simplement quand j'appelle à 40 ID il va vers l'objet 24 que j'ai créé et j'accède à ACA compte Heidi
+22:1322 minutes et 13 secondes= quoi = 40 id = alors ici donc et après cette méthode là
+22:2422 minutes et 24 secondesil va retourner quoi il retourne 10 alors 10 c'est-à-dire il retourne la même la même l'objet à 40 Builder donc
+22:3322 minutes et 33 secondesça c'est la particularité c'est que chaque méthode qui permet de construire un attribut parce que là on est en train
+22:4022 minutes et 40 secondesde construire un attribut de bien sûr de acanthe ici c'est Heidi chaque méthode
+22:4722 minutes et 47 secondesdoit retourner le même objet de type à 40 Builder alors je fais la même chose ici
+22:5522 minutes et 55 secondescontrôle V alors que l'incident qu'il faut donner
+23:0323 minutes et 3 secondesun paramètre de type String donc ce qu'on va faire la même chose c'est
+23:1023 minutes et 10 secondesque ainsi égal à quoi égale 8 et on fait la même chose pour les autres attributs
+23:1823 minutes et 18 secondesalors ici on va utiliser donc balance alors la balance il est de type DAB
+23:2623 minutes et 26 secondesbalance 10 pantalon égale balance
+23:3323 minutes et 33 secondesje fais la même chose pour alors le type il est de type à 40
+23:4523 minutes et 45 secondeset la même chose ici donc je fais tape = il reste encore
+23:5323 minutes et 53 secondesle statut donc à 40
+24:0324 minutes et 3 secondesstatus donc ça c'est statut donc status =
+24:1224 minutes et 12 secondesstatus alors est-ce que j'ai fait passer tous les attributs
+24:1924 minutes et 19 secondeset statut c'est bon je pense c'est ça alors c'est ça les
+24:2724 minutes et 27 secondesattributsus alors donc ici donc ça c'est la première des choses et après à la fin
+24:3524 minutes et 35 secondesil nous faut une méthode build c'est-à-dire la fin qui qui construit l'objet alors la méthode Bill c'est la
+24:4224 minutes et 42 secondesméthode qui retourne un enjeu de type bunk à Caen on va l'appeler Buil tout simplement et cette méthode là elle va retourner
+24:4924 minutes et 49 secondestout simplement 10 points 20 à 40 c'était il va retourner cet objet là ici
+24:5724 minutes et 57 secondesqui construit voilà alors ça c'est en fait le compte Builder
+25:0425 minutes et 4 secondesalors maintenant comment on va l'utiliser alors pour l'utiliser nous avons besoin si vous voulez je vais vous
+25:1225 minutes et 12 secondesmontrer le la même la même implémentation utilisée par Lombok comme ça vous allez comprendre parce que ça c'est un cas plus simple mais après on
+25:2125 minutes et 21 secondesva voir que normalement quand on fait quand on utilise le paternel Builder c'est pour des cas plus complexes
+25:2925 minutes et 29 secondesalors ici donc ce que je vais faire je vais dans la classe dans la classe compte toujours donc je vais ajouter une
+25:3625 minutes et 36 secondesméthode qui permet de retourner un objet de type et de type statique
+25:4425 minutes et 44 secondesla méthode je vais l'appeler à 40 Builder qui il va retourner un objet de type à 40 Builder et la méthode je peux l'appeler par
+25:5325 minutes et 53 secondesexemple Builder tout simplement comme ça
+26:1226 minutes et 12 secondesil va me retourner tout simplement new acte Builder voilà donc ça c'est une méthode statique
+26:2126 minutes et 21 secondesqui permet de retourner à 40 Builder et si on essaie de de voir un peu maintenant comment on va utiliser ça
+26:2826 minutes et 28 secondesalors pour utiliser donc si vous regardez ici dans par exemple la méthode main pour
+26:3726 minutes et 37 secondescréer un objet de type 1 à 40 je peux utiliser bank account = bank account vous voyez donc j'ai la méthode Builder
+26:4526 minutes et 45 secondespoint alors vous voyez donc c'est forcément ici donc j'appelle vous voyez donc là
+26:5326 minutes et 53 secondesj'ai j'ai banques à 40 j'appelle une méthode statique qui s'appelle
+27:0127 minutes et 1 secondeBuilder qui me retourne un objet de type acente Builder et cet objet à 42 à la fin il permet on
+27:1027 minutes et 10 secondesappelle la méthode ville pour me retourner ça mais comme ici donc la méthode
+27:1727 minutes et 17 secondescomme l'objet à 40 Builder ici avant de faire un Bild donc avant de faire un Buil donc la
+27:2527 minutes et 25 secondesméthode bilderme il me retourne à 40 Builder et après je vais maintenant utiliser j'appelle les c'est-à-dire les
+27:3327 minutes et 33 secondesméthodes qui permettent de construire les attributs alors ici account ID bon je vais utiliser par exemple un
+27:5427 minutes et 54 secondespoint balance par exemple voilà je construis un objet et bien tout simplement vous venez de prendre comment
+28:0128 minutes et 1 secondeimplémenter le pattern Builder c'est comme ça que ça se construit alors pour vérifier tout ça je vais vous regarder mon objet bancaire compte si je fais
+28:1028 minutes et 10 secondesappel à la méthode de string en principe je vais avoir je vais avoir mes attributs
+28:1828 minutes et 18 secondesvous voyez donc ici j'ai account ID j'ai la balance etc donc tout se passe bien alors maintenant ça c'est le pattern
+28:2728 minutes et 27 secondesBuilder une implémentation simple
+28:3228 minutes et 32 secondes[Musique]
+28:3628 minutes et 36 secondesjustement parce que si vous retournez pas 10 vous pouvez pas faire point ici alors regarde si vous si vous mettez
+28:4528 minutes et 45 secondessi vous mettez en fait account ID acanthe Heidi qu'est-ce qu'il fait et qu'est-ce qu'il retourne il retourne
+28:5428 minutes et 54 secondesle même objet build n'est-ce pas alors si vous regardez ici donc
+29:0229 minutes et 2 secondesqu'est-ce qu'il fait à quand Heidi il prend le ID il va le mettre dans le compte mais il va me retourner le même
+29:1229 minutes et 12 secondesobjet à 40 Builder point parce que si vous faites pas ça
+29:1929 minutes et 19 secondesvous ne pouvez pas faire des choses comme ça vous pouvez pas faire point vous voyez donc là que vous mettez point il vaut donc que les méthodes qui se
+29:2729 minutes et 27 secondestrouvent dans le Builder pourquoi parce que account Heidi retourne un objet de type à 40 Builder donc c'est-à-dire c'est la même fabrique soi-disant
+29:3429 minutes et 34 secondesj'utilise une fabrique qui permet de fabriquer l'eau id et il me donne la même fabrique et encore je l'utilise pour fabriquer pour
+29:4329 minutes et 43 secondesfabriquer le les autres attributs je construis les autres attributs et j'appelle que je construis la tribu
+29:5129 minutes et 51 secondesil me donne le même le même Builder etc donc c'est à dire finalement l'astuce il est là du pattern justement
+30:0030 minutesl'astuce du patin il est dans le fait que j'ai essayé voilà donc c'est que chaque méthode il
+30:0830 minutes et 8 secondesil remplit l'attribut construit la tribu il retourne la même ce 10 donc ça c'est
+30:1430 minutes et 14 secondesun peu le l'astuce du pattern c'est clair
+30:2030 minutes et 20 secondesalors maintenant en fait l'avantage c'est quoi en fait l'avantage bon ici on peut honnêtement quand vous avez un cas
+30:3030 minutes et 30 secondescomme ça simple vous allez dire bon en fait je peux bien utiliser les setters c'est tout il y a pas de problème c'est-à-dire au lieu de faire ça au lieu
+30:3930 minutes et 39 secondesd'utiliser le pattern Builder je peux juste créer mon objet de la même manière mais on utilisant banque account
+30:4830 minutes et 48 secondesbanque à 40 par exemple à 40 = new j'appelle le constructeur sans paramètre et après je peux utiliser
+30:5630 minutes et 56 secondesaccount.7 à 40 id
+31:2331 minutes et 23 secondeset point 7 ça fait
+31:3031 minutes et 30 secondesalors ici donc si vous avez donc ça si vous construisez le l'objet à quand voyez donc ici
+31:3931 minutes et 39 secondeslà on obtient le même résultat la troisième façon pour créer le compte c'est d'utiliser le constructeur avec paramètres donc
+31:4831 minutes et 48 secondesà 42 = new j'appelle le constructeur avec paramètres et dans lequel je mets
+31:5631 minutes et 56 secondesmaintenant les paramètres c'est quoi le ID c'est je connais pas c'est nul je suis pas nul je vais mettre un L
+32:0532 minutes et 5 secondes3 L donc et après le deuxième paramètre sédable maintenant il faut connaître
+32:1332 minutes et 13 secondesl'ordre des paramètres donc ici l'éditeur il vous facilite un peu la chose il vous dit que ça c'est c'est le sol ainsi
+32:2332 minutes et 23 secondesvirgule le type virgule et le statut
+32:3532 minutes et 35 secondesun type de retour 10 si tu ajoutes un petit peu 10 ça veut dire que tu vas construire le pattern
+32:4232 minutes et 42 secondesBuilder mais c'est pas avec 10 comme ça tout court ça marche pas les étapes c'est d'accord les sites doivent
+32:5232 minutes et 52 secondestoujours utiliser Voice ok ça c'est dans le la lampe donc si tu veux utiliser une autre façon de faire ne cherche pas des
+33:0033 minutessolutions il y a une solution c'est qui est utilisé par tout le monde dans tous les followers c'est le paternel Builder donc si tu veux faire quelque chose
+33:0833 minutes et 8 secondescomme ça donc vous utilisez le pattern Builder alors je vois ici donc trois façons de créer mon objet en utilisant
+33:1633 minutes et 16 secondesle constructeur avec paramètres ça c'est bon on utilise le constructeur à 100 paramètres après j'appelle les
+33:2433 minutes et 24 secondessetters et en utilisant le pattern Builder alors pour un exemple simple comme ça on va pas trop le l'intérêt à
+33:3133 minutes et 31 secondespart les syntaxe qui est beaucoup plus pratique mais l'intérêt c'est ça si en fait dans les
+33:4033 minutes et 40 secondesobjets complexes c'est que quand je construis je construis quand je construis un objet
+33:4833 minutes et 48 secondespar exemple je vais vous donner un exemple supposons je construis je mets par exemple voilà
+33:5733 minutes et 57 secondesvoilà quand j'arrive par exemple sur status je veux construire par exemple le status
+34:0434 minutes et 4 secondesplutôt je vais construire par exemple voilà status par exemple alors supposons
+34:1334 minutes et 13 secondesque je suis dans un objet complexe et après pour construire statut il dépend de la tribu type je peux par exemple ajouter ici
+34:2134 minutes et 21 secondesif par exemple taille et il fait donc à 40
+34:3334 minutes et 33 secondespar exemple point école par exemple
+34:4034 minutes et 40 secondesdonc je vais donner par exemple le stade le statut le statistique qui est donné par exemple
+34:4934 minutes et 49 secondesest bon je fais n'importe quoi elle je vais utiliser donc account.status
+34:5834 minutes et 58 secondespoint.statatus = par exemple
+35:0635 minutes et 6 secondesou bien activer alors ici donc ça c'est en fait c'est les règles parce que quand je disais quand
+35:1335 minutes et 13 secondesvous avez un objet un objet complexe comme par exemple une voiture vous voulez construire une voiture un objet voiture alors quand vous allez
+35:2135 minutes et 21 secondesconstruire par exemple le je sais pas quoi vous allez construire par exemple
+35:2735 minutes et 27 secondes[Musique]
+35:2935 minutes et 29 secondesle moteur alors quand vous allez construire le moteur le moteur il va dépendre du type de la
+35:3635 minutes et 36 secondescarrosserie quand vous dites par exemple je veux construire le moteur le moteur on va tester d'abord quel type de carrosserie et choisir le bon moteur qui
+35:4335 minutes et 43 secondesva avec la carrosserie etc donc c'est à dire que c'est ça le fait l'idée principale d'huile d'air c'est-à-dire quand vous avez des des
+35:5235 minutes et 52 secondesobjets complexes qui contient beaucoup d'attributs des classes qui contient beaucoup d'attributs ces attribu là ils sont
+35:5935 minutes et 59 secondeségalement des attributs composés c'est-à-dire des attributs qui sont eux-mêmes des objets et donc les attributs parfois et
+36:0736 minutes et 7 secondesdépendent de l'autre je peux pas initialiser cet attributs si je n'ai pas la valeur dans l'autre attribut et donc ce qui fait que quand vous êtes dans ce
+36:1536 minutes et 15 secondesscénario là le paternel Builder donc il va il va il va nous aider à faire ça alors ici donc dans le pattern en
+36:2436 minutes et 24 secondesprincipe la classe en fait la méthode que vous avez ici que nous
+36:3236 minutes et 32 secondesavons créé Builder alors généralement cette méthode là on peut la créer dans une autre classe
+36:4136 minutes et 41 secondesqui s'appelle alors cette classe s'appelle
+36:5336 minutes et 53 secondesle pattern Builder le site classe appelle des rector et cette classe là c'est là où je vais mettre cette méthode
+37:0137 minutes et 1 secondelà contre X et je vais la mettre dans des recettes
+37:1037 minutes et 10 secondesici donc je vais cette fois-ci regarde ce que je fais je fais new Bank account.a.4 Builder donc c'est à dire je suis en train d'instantier à quand donc
+37:1937 minutes et 19 secondescette fois-ci la méthode je vais pas l'appeler Builder je vais l'appeler
+37:3037 minutes et 30 secondescomme ça pourquoi tout simplement parce qu'en fait dans des rectors généralement on va construire plusieurs builders c'est-à-dire vous trouverez à 40
+37:3937 minutes et 39 secondesbuilders ici je veux construire par exemple castor je fais la même chose c'est-à-dire on a une classe dans laquelle on qui nous permet de fabriquer
+37:4737 minutes et 47 secondesd'abord les bulles d'air et dans ce cas-là si je fais ça dans mon code ça va changer parce que je
+37:5437 minutes et 54 secondespeux pas faire je fais pas ça mais ici qu'est-ce que je vais faire donc je vais d'abord utiliser c'est cette fois-ci qu'est-ce que je
+38:0338 minutes et 3 secondesfais donc je vais utiliser la classe d'art
+38:2038 minutes et 20 secondesetc
+38:3138 minutes et 31 secondesil permet de me construire un objet de type banque à 40
+38:4138 minutes et 41 secondesvoilà et là je peux je fais la même chose ici donc je fais.7 etc bon je mets
+38:4838 minutes et 48 secondesmes objets ici c'est à dire en fin de compte le
+38:5838 minutes et 58 secondesalors ici donc c'est je l'ai appelé bon là on va l'appeler donc
+39:1039 minutes et 10 secondesvoilà alors ici donc si on regarde ici donc ce que ce que nous avons là donc que nous avons donc account et je
+39:1939 minutes et 19 secondesl'affiche alors sauf que ici le Builder il n'est pas forcément dans la classe qu'on veut construire donc généralement les builders ont les mets dans une
+39:2839 minutes et 28 secondesclasse qu'on appelle des rectors c'est là on construit les builders et donc par exemple je peux par exemple faire pareil
+39:3639 minutes et 36 secondesdans la classe des rector je peux ajouter de builders un Builder pour par exemple le compte courant et un Bilder pour le
+39:4439 minutes et 44 secondescompte épargne parce que par exemple quand on est dans le cas de si on revient au cas précédent c'est pourtant vous avez différents
+39:5239 minutes et 52 secondestypes de comptes compte courant et compte épargne il se trouve que quand il y a des attributs quand ils pensent et des attributs donc dans ce cas-là qu'est-ce qu'on va faire finalement on
+40:0140 minutes et 1 secondeva créer de Builder un Builder pour les comptes courants et un Builder pour les comptes épargne alors ici donc ici dans
+40:0940 minutes et 9 secondesnotre cas ici on a on a tout simplement un build donc voilà
+40:1740 minutes et 17 secondesquelque chose dans le diagramme de classe vous aurez quelque chose comme ça
+40:3940 minutes et 39 secondesje fais pas qu'il me fait toujours cette histoire là utiliser le diaporama
+40:4740 minutes et 47 secondesça va me suivre jusqu'à présent
+41:0941 minutes et 9 secondesil est défini comme ça donc il y a il y a une classe de Hector
+41:2441 minutes et 24 secondesqui contient des méthodes de build
+41:3841 minutes et 38 secondes[Musique]
+41:4741 minutes et 47 secondesil va construire ce qu'on appelle et un Bilder abstrait abstractile
+42:1442 minutes et 14 secondesalors pourquoi tout simplement abstract Builder parce que généralement Builder c'est pour construire des objets complexes et après vous avez plusieurs
+42:2342 minutes et 23 secondesvous avez plusieurs concrètes villes à
+42:3342 minutes et 33 secondesdire implémentation alors ici donc vous avez concrète
+42:4842 minutes et 48 secondesdonc c'est on peut avoir plusieurs implémentations et chaque conquête Builder il permet de construire par exemple
+42:5642 minutes et 56 secondesun composant par exemple dans notre cas ici j'ai en fait ici ce que je veux construire je vais construire un objet
+43:0443 minutes et 4 secondesde type bun K
+43:1443 minutes et 14 secondesalors ici donc si vous voulez pour le cas de je peux utiliser
+43:2843 minutes et 28 secondesdonc par exemple dans notre cas ici donc le supposons que j'ai plusieurs Builder j'ai un Builder pour les
+43:3643 minutes et 36 secondespar exemple pour Seven à Cannes et un Bilal pour concrète à Quentin alors ici donc je vais avoir
+43:4343 minutes et 43 secondesqu'est-ce que je vais avoir donc donc ici concrète builda ça va être donc
+43:5043 minutes et 50 secondesc'est 20 à 40 builders
+43:5343 minutes et 53 secondes[Musique]
+44:2944 minutes et 29 secondeset j'ai également j'ai civil acad builders civil
+44:5244 minutes et 52 secondesaccount
+45:0345 minutes et 3 secondesalors ici donc j'ai toujours 1000
+45:1545 minutes et 15 secondesalors cette méthode ville il me construit pendant ça c'est je peux le faire comme ça
+45:2145 minutes et 21 secondesbon cette méthode là il me construit un objet de type Céline account par exemple
+45:3645 minutes et 36 secondesça c'est le composant qu'on veut construire et c'est là donc il veut il permet de me
+45:4645 minutes et 46 secondesconstruire par exemple de par exemple que là c'est l'inverse ça c'est quand
+45:5845 minutes et 58 secondescomprenez alors c'est civil à
+46:1446 minutes et 14 secondesalors ça c'est
+46:3346 minutes et 33 secondesgénéralement c'est quand vous avez différents types c'est que ici dans notre cas ici c'est que que
+46:4146 minutes et 41 secondesc'est des classes qui vont hériter de la classe acanthe tout simplement c'est à dire c'est abstravate
+46:5946 minutes et 59 secondesalors ça c'est en fait le diagramme de classe globalement général alors quand vous avez donc des objets comme je
+47:0747 minutes et 7 secondesdisais comme si pendant que vous voulez construire des Builder pour les véhicules les véhicules donc ici donc véhicule
+47:1447 minutes et 14 secondesdéjà vous avez la classe véhicule après vous avez voiture camion bicyclette etc c'est des véhicules
+47:2447 minutes et 24 secondeset après par la suite donc vous avez besoin de créer des méthodes build par exemple motocyclette build par exemple car
+47:3347 minutes et 33 secondesbillstel donc on peut créer plusieurs méthodes build chaque méthode il me construit un Bilder ça peut être et le
+47:4247 minutes et 42 secondesBuilder c'est lui qui construit le composant donc et c'est donc ce que je vous ai montré dans l'implémentation j'ai supposé que ici donc j'ai une
+47:5047 minutes et 50 secondessimple classe et je voudrais lui construire son propre Builder c'est exactement le même principe et après par la suite d'ailleurs tous les
+47:5747 minutes et 57 secondesdésinstalles c'est comme ça c'est à dire quand on construit on se base sur le calme plus général ici donc notre cas donc nous
+48:0648 minutes et 6 secondesavons implémenté un cas particulier mais je pense avec la démonstration que je vous ai montré donc c'est suffisant pour comprendre comment utiliser donc le
+48:1548 minutes et 15 secondespattern vulve est-ce que c'est clair
+48:2748 minutes et 27 secondesj'aime bien les questions alors là on a compris comment ça a été fait mais est-ce que quelque part on
+48:3548 minutes et 35 secondessera amené à faire exactement où on comprend juste pour utiliser généralement le pattern on comprend comment l'utiliser mais après
+48:4248 minutes et 42 secondesl'implémentation ça dépend des des cas par exemple dans notre cas ici on a un cas simple on a fait l'implémentation la plus simple et généralement quand vous
+48:5148 minutes et 51 secondesvoulez faire une implimation plus simple comme ça vous faites taper la Lombok et ça y est avec la notation Builder il ajoute tout ça
+48:5848 minutes et 58 secondesvoilà mais justement parce qu'en fait quand on fait de l'ingénierie on oublie les frameworks parce que les frayeurs
+49:0549 minutes et 5 secondeseux c'est qui qui a créé les Freebox c'est les ingénieurs n'est-ce pas il faut comprendre comment c'est ça en fait qu'on est en train de faire on est
+49:1449 minutes et 14 secondesen train de voir comment construire le logiciel et il peut être construire un framework qui fait des choses etc
+49:2349 minutes et 23 secondesc'est clair alors
+49:3549 minutes et 35 secondesc'est le même chose donc quand vous avez l'héritage d'ailleurs c'est une bonne question quand vous avez l'héritage alors après vous allez vous poser la
+49:4249 minutes et 42 secondesquestion comment faire créer le Builder pour le cas d'héritage alors si vous regardez dans la documentation de Lombok vous allez trouver quelque chose comme
+49:5049 minutes et 50 secondesça qui ressemble à ça donc c'est à dire vous avez un Builder abstract Builder
+49:5749 minutes et 57 secondesvous avez un abstract Builder dans laquelle je construis les choses en commun par exemple je construis tout ce
+50:0450 minutes et 4 secondesqui en commun et par exemple supposons dans notre cas ici dans abstract qu'est-ce que je vais mettre je vais mettre par exemple
+50:1250 minutes et 12 secondesID je vais mettre ballon je peux mettre statut tout ce qui est comme à les méthodes mais donc je vais ajouter une méthode
+50:2150 minutes et 21 secondespar exemple quelle méthode par exemple c'est le découvert c'est pour construire le découvert et c'est dans ces villes là
+50:2950 minutes et 29 secondesje vais ajouter que le la tribu par exemple le taux d'intérêt exactement donc c'est pour cela que c'est fait comme ça
+50:4050 minutes et 40 secondeset d'ailleurs je vous conseille de regarder et soyez curieux de voir un peu comment les choses sont faits mais je
+50:4750 minutes et 47 secondespense pour pour en quelque sorte vous déjà il faut comprendre la base et la
+50:5350 minutes et 53 secondesbase de et la base de du patin voilà alors la base de du pattern c'est
+51:0251 minutes et 2 secondesc'est bien c'est tout ça tout simplement build tout simplement alors on vient de construire donc le paternel Builder
+51:1051 minutes et 10 secondesalors je vais en profiter alors cette classe de élector on va pas l'appeler directement on va l'appeler Bank c'est-à-dire c'est là où je construis
+51:1751 minutes et 17 secondestous les mi-composants donc je vais l'appeler le facteur running banque de
+51:2351 minutes et 23 secondesrector Bank banque de rector
+51:3351 minutes et 33 secondesvoilà donc ici donc un seul type de compte mais
+51:4251 minutes et 42 secondess'il y avait différents types je vais avoir civil account Builder et je vais avoir voilà c'est un peu ça
+51:5451 minutes et 54 secondesc'est clair alors ça c'est d'ailleurs c'est ce que je vais vous donner comme exercice et de faire le d'implémenter le pattern Builder pour le cas que nous avons
+52:0252 minutes et 2 secondestraité la dernière fois dans lequel vous avez l'héritage
+52:1252 minutes et 12 secondesalors maintenant donc je viens profiter donc pour revenir donc à l'implémentation ici alors moi dans la méthode populaire
+52:1952 minutes et 19 secondesqu'est-ce que je vais faire donc je vais créer plusieurs comptes alors bank account je peux appeler tant que banque à chaque
+52:2952 minutes et 29 secondesfois que je veux construire quelque chose un objet j'ai une seule fabrique en fait donc à 40 builder.build
+52:4452 minutes et 44 secondeset après donc account et je vais définir mes attributs point
+52:5152 minutes et 51 secondesalors point balance donc je vais mettre un nombre aléatoire alors mat
+53:0053 minutesalors quand la dernière fois donc je vais mettre par exemple 10000 plus maths
+53:1253 minutes et 12 secondesvous mettez beaucoup d'argent alors quand on n'a pas beaucoup d'argent et il vaudrait mieux
+53:1953 minutes et 19 secondeson profite quand vous programmer vous pouvez mettre des montants qui sont très
+53:2653 minutes et 26 secondesalors type le type c'est Céline alors type donc je vais mettre comme la
+53:3353 minutes et 33 secondesdernière fois mat par random alors si supérieur à 0,5 point d'interrogation je vais mettre
+53:4153 minutes et 41 secondesCéline attendre sinon je vais mettre deux points status
+53:5153 minutes et 51 secondesalors je vais mettre par exemple propriété par exemple alors je vais mettre activité de
+53:5853 minutes et 58 secondespropriété donc je fais la même chose mate c'est les supérieur à 0,5
+54:0554 minutes et 5 secondesje vais mettre collier étude deux points activités
+54:1654 minutes et 16 secondesde cuir ainsi différentes donc je vais utiliser la même chose maths s'il est supérieur à 0,5
+54:2654 minutes et 26 secondese point d'interrogation je vais mettre le Dirham marocain sinon je vais mettre par exemple le dollar
+54:4554 minutes et 45 secondeset après je vais l'enregistrer alors pour l'enregistrer donc j'appelle la méthode SAVE donc c'est
+54:5454 minutes et 54 secondesvoilà alors ça c'est la méthode populaire d'État alors maintenant dans mon test ce que je vais faire donc ici
+55:0155 minutes et 1 secondeje vais supprimer tout ça alors ce que je vais faire c'est
+55:0955 minutes et 9 secondesc'est de tester Bank plutôt c'est repositori notre classe acanthe avec
+55:1655 minutes et 16 secondespositori implémentation
+55:3155 minutes et 31 secondescomme ça je vais remplir avec des données et après donc je vais tester
+55:4255 minutes et 42 secondesune liste et je vais afficher cette liste là
+55:5155 minutes et 51 secondesalors ici donc je vais utiliser bank account for it à la forêt donc j'appelle système j'affiche par exemple la méthode de
+56:0056 minutesstring voilà donc ça me donne les comptes ici 1
+56:0856 minutes et 8 secondes2 3 on voit bien que le Idy 5cmante ça c'est ce que j'ai fait et je vois des données aléatoires bon bref alors le
+56:1556 minutes et 15 secondesstatut je pense il est on l'a pas défini dans le la méthode c'est pour cela il est toujours nul si elle regardait il y a quelque chose
+56:2456 minutes et 24 secondesqui cloche là vous voyez donc ici on découvre que notre Builder on a fait une erreur alors si vous regardez status
+56:3356 minutes et 33 secondesvous allez trouver que status ici n'a rien fait
+56:4856 minutes et 48 secondesalors je suis exécute alors ici donc je vois bien qu'il y était d'activité etc parfait alors bon
+56:5756 minutes et 57 secondessi vous pouvez afficher alors je vous rappelle que si vous voulez utiliser afficher en format Jason bon ça peut être utile pour nous on va l'utiliser parce que après si le temps reste donc
+57:0557 minutes et 5 secondesje vais vous rappeler la partie programmation réseau aussi parce que ça c'est les fondament de Little et les socquettes donc ça c'est également c'est des fondamentaux
+57:1457 minutes et 14 secondesalors je vais créer une commande on a fait la dernière fois pour convertir un format Jason on va juste ajouter une
+57:2157 minutes et 21 secondesdépendance dépendance c'est Jackson
+57:3857 minutes et 38 secondeset que je vais ajouter et comme ça donc dans mon application je vais créer une classe que je vais
+57:4657 minutes et 46 secondesappeler utile dans laquelle je vais créer une méthode
+57:5257 minutes et 52 secondesqui permet je vais l'appeler c'est à dire si la classe qui permet de
+58:0358 minutes et 3 secondessérialiser en format jyson ici dans laquelle je vais créer une méthode qui retourne un string
+58:1058 minutes et 10 secondestout Jason et cette méthode là il reçoit un objet qui compte
+58:1858 minutes et 18 secondeset cette donc je vais je voudrais qu'il soit générique c'est à dire donc je peux lui donner un type T donc je lui donne n'importe quel
+58:2858 minutes et 28 secondesobjet de type T objet donc c'était ça c'est une classe générique donc to et
+58:3458 minutes et 34 secondesdonc ça c'est l'objet Object
+58:4358 minutes et 43 secondesalors le type objet alors toutes disons qu'est-ce qu'on va
+58:5258 minutes et 52 secondesfaire on va utiliser object ma propre objectif ma part
+59:0059 minuteset après on va utiliser objects ma part point je vais utiliser Wright 8
+59:0859 minutes et 8 secondesformat comme ça il va me formater et j'utilise tout simplement rideaux astring de object c'est tout
+59:1759 minutes et 17 secondeset ça me permet de voilà de retourner je fais un trois quatre parce qu'il y a une exception surveillée
+59:2659 minutes et 26 secondesobligatoire et je prends l'exception survie je génère une autre exception non survie donc ça ça me permet de c'est pratique
+59:3559 minutes et 35 secondesde faire ça parce que je veux me débarrasser de 34 ici donc je fais ici qu'est-ce que je vais retourner
+59:4359 minutes et 43 secondesalors ça ça me retourne un string donc ça c'est Jason le format de Jason
+59:5159 minutes et 51 secondeset je vais retourner les zones voilà alors ça c'est le la méthode voilà
+1:00:031 heure et 3 secondesalors pour le moment je vais pas objecter pardon c'est objectif c'est pardon c'est
+1:00:121 heure et 12 secondesobjectif donc je vais convertir objet ça c'est data objects
+1:00:241 heure et 24 secondesobject donc c'est celui que je vais convertir en disant tout à fait merci alors pour l'utiliser donc dans mon
+1:00:321 heure et 32 secondesapplication ici alors dans mon application à la pourquoi je vais la mettre
+1:00:401 heure et 40 secondesdans alors je vais créer un package
+1:00:481 heure et 48 secondesun package utile c'est pas un peu les choses comme ça utile
+1:00:551 heure et 55 secondesdans lequel je mets cette classe là je la déplace ici
+1:01:041 heure, 1 minute et 4 secondesalors ici il faut renommer le fichier altern voilà
+1:01:131 heure, 1 minute et 13 secondesil s'appelle alors pour l'utiliser ici donc qu'est-ce que je vais faire donc je vais tout simplement
+1:01:201 heure, 1 minute et 20 secondesfaire ici je vais créer les heures
+1:01:281 heure, 1 minute et 28 secondesalors là donc je peux utiliser le type donc je voudrais des insérer Lazer par exemple pour des objets de type bunk à Caen
+1:01:361 heure, 1 minute et 36 secondesdonc je vais l'appeler Bank à 40 disons serré donc ça c'est un truc générique que je peux utiliser pour les autres classes
+1:01:441 heure, 1 minute et 44 secondesalors ici qu'est-ce que je vais faire donc je vais utiliser for each for is donc je peux appeler vin à 40
+1:01:591 heure, 1 minute et 59 secondesok alors ici donc je vais utiliser Bank acanter
+1:02:111 heure, 2 minutes et 11 secondesla méthode que je vais utiliser c'est tout 10 ans alors j'exécute il y a un point virgule
+1:02:191 heure, 2 minutes et 19 secondesici quelque chose qui que j'attends alors cette fois-ci donc il va m'afficher pas la méthode 5 mais le
+1:02:271 heure, 2 minutes et 27 secondesformat Jason mais ici donc je vois que le vide alors qu'est-ce qui se passe alors tout
+1:02:361 heure, 2 minutes et 36 secondesJason alors je vois rien alors pourquoi je
+1:02:451 heure, 2 minutes et 45 secondesvois rien alors j'ai ici donc j'appelle je lui donne l'objet objectif de ma part
+1:02:521 heure, 2 minutes et 52 secondesdonc parfait
+1:03:031 heure, 3 minutes et 3 secondesalors banque Fortis pour chaque objet ah il faut utiliser ma forêt parce que là c'est pas
+1:03:111 heure, 3 minutes et 11 secondesun string alors ici donc je vais utiliser donc ça c'est banque à 15 point map
+1:03:221 heure, 3 minutes et 22 secondesalors chaque objet je vais pour chaque si vous voulez c'est ça c'est pour chaque account je vais
+1:03:291 heure, 3 minutes et 29 secondesappeler Jason de CC
+1:03:371 heure, 3 minutes et 37 secondeset là j'utilise pour afficher forrich j'utilise sprint
+1:03:451 heure, 3 minutes et 45 secondesparce que là je convertis tout à l'heure mais je n'affiche pas c'est à dire je vais convertir je l'affiche j'ai quelque chose comme ça
+1:03:561 heure, 3 minutes et 56 secondesalors la dernière fois je vous ai montré comment utiliser les streams et tout ça donc et là je vois mes comptes en format gisante formater indompté comme ça c'est
+1:04:061 heure, 4 minutes et 6 secondesmieux alors pas de souci alors pour ne pas utiliser tout ça comme ça au lieu de
+1:04:131 heure, 4 minutes et 13 secondesfaire ça j'utilise tout simplement comme tout à l'heure Jason
+1:04:321 heure, 4 minutes et 32 secondesc'est la même chose je vais lui appliquer la méthode de
+1:04:421 heure, 4 minutes et 42 secondesJason c'est à dire je le transmets à la méthode de Jason il me retourne un string et ce string là l'affiche tout simplement
+1:04:511 heure, 4 minutes et 51 secondesalors ça c'est pour c'est pour tester alors pour tester les autres méthodes donc ici maintenant il faut pas oublier que vous avez des nous avons ajouté des
+1:05:001 heure et 5 minutesméthodes alors c'est find all fine alors si pour
+1:05:081 heure, 5 minutes et 8 secondeschercher un acte donc qu'est-ce qu'on va faire je vais utiliser
+1:05:251 heure, 5 minutes et 25 secondesalors banque positori c'est à quand les productory
+1:05:321 heure, 5 minutes et 32 secondesalors je donne par exemple et vous voyez donc ça me retourne quoi ça me retourne un objet option
+1:05:421 heure, 5 minutes et 42 secondeset après donc si vous voulez l'objet donc vous pouvez le type offsnel donc vous pouvez utiliser
+1:05:481 heure, 5 minutes et 48 secondesdonc c'est ça que vous mettez guette ou bien ORL etc
+1:05:561 heure, 5 minutes et 56 secondesdonc si vous voulez donc vous pouvez comme c'est un type optionnel vous pouvez utiliser
+1:06:051 heure, 6 minutes et 5 secondespoint ores mal par exemple et comme ça ça va retourner directement
+1:06:111 heure, 6 minutes et 11 secondesun objet de type banque account encore vous utilisez point get tout ça c'est le type option
+1:06:211 heure, 6 minutes et 21 secondesalors là sauf que si ça existe il le retourne s'il n'existe pas une exception mais là si vous mettez or elles par exemple nal alors ça c'est mieux donc
+1:06:301 heure, 6 minutes et 30 secondesvous pouvez faire votre test if par exemple à quand les différentes
+1:06:401 heure, 6 minutes et 40 secondesdans ce cas là je vais l'afficher je vais afficher par exemple c'est
+1:06:451 heure, 6 minutes et 45 secondesbanque account serrez laser Jason
+1:07:001 heure et 7 minutesalors en principe vous voyez à la fin ça me donne un compte ID donc c'est bon il y a pas de souci alors si je veux par exemple faire la recherche ici donc je
+1:07:091 heure, 7 minutes et 9 secondesvais utiliser au lieu de find all je vais utiliser Sosh à
+1:07:151 heure, 7 minutes et 15 secondesquand j'ai utilisé un prédicat on vous rappelle que le prix des cas normalement maintenant pour charger c'est de la
+1:07:231 heure, 7 minutes et 23 secondesrecherche multicritère donc maintenant je peux chercher par new prédicate il faut est donc le prix des cas c'est
+1:07:331 heure, 7 minutes et 33 secondesune interface qui reçoit la méthode test et là il va retourner quoi à la supposons donc je vais retourner les
+1:07:401 heure, 7 minutes et 40 secondestypes les comptes courants que les comptes courants donc je vais utiliser donc ces banques à 40 point get style
+1:07:481 heure, 7 minutes et 48 secondespoint c'est quoi le test et ça ça me retourne directement que les
+1:07:571 heure, 7 minutes et 57 secondescomptes courants je veux alors on peut tester par exemple ici donc je vais faire ça
+1:08:051 heure, 8 minutes et 5 secondesalors cette partie là donc je la mets en commentaire
+1:08:181 heure, 8 minutes et 18 secondesalors ici donc je vais afficher que les comptes courants vous voyez c'est quand uniquement alors si vous faites ici c'est une
+1:08:261 heure, 8 minutes et 26 secondesrécente je vais avoir que c'est
+1:08:361 heure, 8 minutes et 36 secondesje veux pas exemple que les contes ok donc je vais utiliser ici le prix des cas c'est quoi c'est get get balance
+1:08:461 heure, 8 minutes et 46 secondeségale guide curances par exemple activités
+1:08:551 heure, 8 minutes et 55 secondesdonc je veux avoir que les comptes qui sont activés voilà activités
+1:09:051 heure, 9 minutes et 5 secondesalors bien sûr pour ne pas utiliser donc cette syntaxe là c'est l'ancienne on utilise donc les on utilise l'expression
+1:09:121 heure, 9 minutes et 12 secondesde lambda oh je convertis encore expression donc finalement ça c'est ça donc search
+1:09:211 heure, 9 minutes et 21 secondesaccount donc c'est quoi le prédicat c'est bank account alors ça c'est pour la recherche mais
+1:09:291 heure, 9 minutes et 29 secondesaprès la même chose de critères tu fais de critères alors ce
+1:09:401 heure, 9 minutes et 40 secondesque tu m'as fait alors je t'explique alors je veux pas exemple bac statue tu
+1:09:481 heure, 9 minutes et 48 secondesajoutes un parce que c'est tout ça c'est une condition S
+1:10:091 heure, 10 minutes et 9 secondestu vois alors ça c'est le premier donc ici le prix des cas c'est quoi le prix des cas c'est une condition ici ça tout ça ça me
+1:10:191 heure, 10 minutes et 19 secondesdonne un lien ça tu peux faire or etc et puis tu peux
+1:10:291 heure, 10 minutes et 29 secondescomposer tes critères comme tu veux alors ça c'est pour juste le test alors
+1:10:371 heure, 10 minutes et 37 secondesmaintenant donc je vais passer maintenant au pattern sans gluten alors vous voyez ici donc le paternel
+1:10:461 heure, 10 minutes et 46 secondessingle le temps c'est un designateur qui fait aussi partie de la catégorie création alors son objectif c'est quoi
+1:10:521 heure, 10 minutes et 52 secondesc'est de de permettre à l'application de ne créer qu'une seule instance d'une classe alors par exemple ici dans notre
+1:11:011 heure, 11 minutes et 1 secondecas à 40 repositoris implémentation on utilise Neo on appelle le constructeur mais rien nous empêche de créer plusieurs instances je peux utiliser
+1:11:091 heure, 11 minutes et 9 secondesencore la deuxième instance par exemple 2 je peux créer la troisième instance 3
+1:11:161 heure, 11 minutes et 16 secondeset ça c'est pas bon c'est à dire que ici
+1:11:251 heure, 11 minutes et 25 secondesdonc ici donc dans mon application j'ai une classe normalement je n'ai pas besoin j'ai besoin d'une seule instance et c'est ce qu'on appelle un singleton
+1:11:331 heure, 11 minutes et 33 secondesalors pour créer un singleton c'est très simple c'est le pattern le plus simple qu'est-ce qu'on va faire on va vers la
+1:11:411 heure, 11 minutes et 41 secondesclasse la classe à 40 reposée implémentation
+1:11:481 heure, 11 minutes et 48 secondeset on va créer dans la classe un singleton qu'est-ce qu'on va faire on va créer une méthode et plutôt un objet de
+1:11:571 heure, 11 minutes et 57 secondestype la même classe donc account
+1:12:051 heure, 12 minutes et 5 secondesalors c'est attribue là il doit être statique il doit être final alors statique c'est-à-dire qu'il
+1:12:131 heure, 12 minutes et 13 secondesappartient à la classe une fois qu'on le définit on peut plus modifier et mais quand est-ce qu'on va créer cet objet là alors pour créer cet objet là
+1:12:211 heure, 12 minutes et 21 secondeson va le créer ou chargement de la classe c'est-à-dire au moment du chargement de la classe en mémoire je voudrais que c'était ce singleton soit
+1:12:301 heure, 12 minutes et 30 secondescréé bah il dit quoi donc quel est donc j'ai besoin de d'un moyen pour initialiser une variable statique et
+1:12:381 heure, 12 minutes et 38 secondespour initialiser une variable statique il faut rappeler que Don Java il y a ce qu'on appelle le bloc statique
+1:12:461 heure, 12 minutes et 46 secondesça c'est écrit comme ça alors quand vous mettez statique alors statique c'est-à-dire si du code qui va s'exécuter au moment du chargement de la
+1:12:551 heure, 12 minutes et 55 secondesclasse en mémoire donc dès que vous appelez la classe la première fois dans votre application la classe elle est chargée par l'odeur et les chargée en
+1:13:041 heure, 13 minutes et 4 secondesmémoire et dès que au moment du chargement de la classe en mémoire le premier bloc qui s'exécute dans une classe et le bloc statique donc c'est à
+1:13:111 heure, 13 minutes et 11 secondesdire si votre classe contient un bloc statique alors ici donc vous allez afficher un message pour tester donc chargement donc
+1:13:191 heure, 13 minutes et 19 secondesici instanciation du singleton
+1:13:401 heure, 13 minutes et 40 secondesc'est pas c'est pas y institut
+1:13:471 heure, 13 minutes et 47 secondes[Musique]
+1:13:511 heure, 13 minutes et 51 secondesation au niveau de l'orthographe
+1:14:041 heure, 14 minutes et 4 secondes[Musique]
+1:14:141 heure, 14 minutes et 14 secondesalors ça nous permet aussi d'améliorer notre anglais à chaque fois on a raté le tram et bon
+1:14:211 heure, 14 minutes et 21 secondesalors ici donc voilà statique qu'est-ce que je vais faire donc je vais utiliser à 40
+1:14:301 heure, 14 minutes et 30 secondesc'est-à-dire je profite le au moment du chargement de la classe en mémoire il y a automatiquement une instance de cette
+1:14:391 heure, 14 minutes et 39 secondesclasse qui va être créée pour cette classe là il est là donc ici il est final comme vous voyez là ça veut
+1:14:461 heure, 14 minutes et 46 secondesdire que une fois que je l'ai je définis la valeur ben je peux plus le je peux plus la modifier bon c'est alors
+1:14:551 heure, 14 minutes et 55 secondesmaintenant pour pouvoir utiliser cette instance là je vais ajouter une méthode
+1:15:041 heure, 15 minutes et 4 secondesalors cette méthode qui va me retourner un objet de type de type account repositori implémentation la mitose
+1:15:121 heure, 15 minutes et 12 secondesgénéralement l'appel guette instinct c'est une instance alors qu'est-ce que je fais ici je fais tout simplement
+1:15:211 heure, 15 minutes et 21 secondesreturn account repositori qui a été je retourne que l'instance qui était c'est à dire
+1:15:311 heure, 15 minutes et 31 secondescette instance là alors c'est instant il est déjà créé au début mais généralement dans retourne instance on peut faire un test pour être sûr donc généralement si
+1:15:401 heure, 15 minutes et 40 secondesà 40 les différents Donald
+1:15:491 heure, 15 minutes et 49 secondesalors ça c'est quand on utilise pas le bloc statique c'est-à-dire quand j'appelle la méthode guette instance la
+1:15:561 heure, 15 minutes et 56 secondespremière fois ben on va on peut faire ici si les différents je peux profiter je veux dire à repositoriaux
+1:16:091 heure, 16 minutes et 9 secondesalors ça c'est parce qu'en fait c'est statique voilà ici donc ça marche pas pourquoi
+1:16:171 heure, 16 minutes et 17 secondesça marche pas parce que il est final alors final il est déjà initialisé dans le code donc je peux pas le réinitialiser alors quand est-ce que je
+1:16:261 heure, 16 minutes et 26 secondesfais ce test là uniquement si vous n'avez pas ce bloc statique alors d'ailleurs pour le long j'utilise le bloc statique c'est quasiment je n'ai
+1:16:341 heure, 16 minutes et 34 secondespas besoin de faire ça et après je supprime le bloc statique et je change alors ici donc j'ai ça alors maintenant
+1:16:411 heure, 16 minutes et 41 secondesje répète pour le paterme 5 le temps ça consiste à déclarer une variable statique de la même classe de la classe
+1:16:501 heure, 16 minutes et 50 secondesque vous voulez instancier en tant que singleton d'initialiser cette variable là dans le bloc statique c'est-à-dire au moment du
+1:16:571 heure, 16 minutes et 57 secondeschargement de la classe en mémoire et de définir une méthode statique qui permet de retourner cette instance alors pour l'utiliser maintenant dans mon la
+1:17:061 heure, 17 minutes et 6 secondesméthode Main alors normalement regardez ici Genius mais normalement je donnais je devrais maintenant interdire
+1:17:141 heure, 17 minutes et 14 secondesl'instanciation vient nous alors non je peux plus utiliser new alors d'après vous quel est le moyen qui me permet d'interdire l'instanciation
+1:17:231 heure, 17 minutes et 23 secondesd'une classe construction privée voilà exactement d'ajouter vous savez qu'il y a un
+1:17:301 heure, 17 minutes et 30 secondesconstructeur par défaut et le constructeur par défaut il est public mais ici dans le 5 le temps on va
+1:17:371 heure, 17 minutes et 37 secondescréer le constructeur par défaut on va créer le constructeur sans paramètres
+1:17:451 heure, 17 minutes et 45 secondesdonc à 40 implémentation c'est un constructeur mais qui privait
+1:17:531 heure, 17 minutes et 53 secondeset voilà la question à quoi sert un constructeur privé effectivement ça c'est ça sert à ça le
+1:18:011 heure, 18 minutes et 1 secondefait de déclarer un constructeur privé ça veut dire que je ne peux pas instancier cette classe en dehors en
+1:18:091 heure, 18 minutes et 9 secondesdehors de la classe cette classe ne peut pas être ne peut être un souci que à l'intérieur de la glace et ben justement
+1:18:161 heure, 18 minutes et 16 secondesc'est c'est la méthode c'est la méthode GET instance qui va faire ce travail c'est à dire quand j'appelle la méthode guide instinct c'est elle qui va me
+1:18:241 heure, 18 minutes et 24 secondesretourner une instance de cette de cette classe et là maintenant si je reviens voyez
+1:18:311 heure, 18 minutes et 31 secondesdonc ça c'est mon constructeur privé il est là et maintenant au niveau de mon application maintenant je ne peux plus
+1:18:391 heure, 18 minutes et 39 secondescréer des objets de cette classe donc le seul moyen pour instant si cette classe c'est d'appeler la classe elle-même
+1:18:471 heure, 18 minutes et 47 secondeset vous appelez la méthode gate instance parce que c'est une méthode statique donc je vous rappelle que les méthodes statiques c'est des méthodes qu'on peut appeler directement en utilisant le nom
+1:18:551 heure, 18 minutes et 55 secondesde la classe et là donc j'ai ici une mon instance j'exécute ça marche alors et c'est donc qu'est-ce que j'ai utilisé
+1:19:031 heure, 19 minutes et 3 secondesici j'ai utilisé le pattern sans gluten et si vous regardez au départ mon application regardez
+1:19:111 heure, 19 minutes et 11 secondessingletons instant session donc ça c'est à dire la première utilisation de votre classe
+1:19:191 heure, 19 minutes et 19 secondesla classe est chargée en mémoire et quand la classe est chargée en mémoire il va exécuter le bloc statique le bloc statique il m'affiche ce message
+1:19:281 heure, 19 minutes et 28 secondeslà il m'instant si la classe alors maintenant supposons
+1:19:351 heure, 19 minutes et 35 secondesdans mon application je vais je vais encore créer je vais faire appel à ça plusieurs fois j'appelle par exemple 62
+1:19:441 heure, 19 minutes et 44 secondessupposons je suis dans une autre partie de la classe c'est-à-dire je suis dans une autre partie de l'application j'appelle encore get instance
+1:19:531 heure, 19 minutes et 53 secondesici donc d'après vous combien d'instances que j'ai créé alors
+1:20:001 heure et 20 minutesla méthode guette instance ici il est une seule c'est-à-dire que à quand les positori 1 2 et 3 il représente le même
+1:20:091 heure, 20 minutes et 9 secondesobjet c'est à dire j'ai la garantie que dans ma mémoire il y a une seule instance je n'ai pas autre moyen de
+1:20:171 heure, 20 minutes et 17 secondesd'ajouter une autre instance cet objet là il existe en un seul en un seul exemplaire
+1:20:241 heure, 20 minutes et 24 secondesalors parfois il y a des applications dans lesquelles il faut interdire d'avoir plus d'une instance dans l'application alors il y a plein de d'exemples applications dans lesquels on
+1:20:331 heure, 20 minutes et 33 secondesa besoin de ça par exemple single le temps connexe si vous voulez que toutes dans votre application vous voulez faire une connexion unique vers la base de
+1:20:411 heure, 20 minutes et 41 secondesdonnées on va utiliser un 5 le temps connexion qui permet de créer une seule connexion unique pour tous les litres si
+1:20:491 heure, 20 minutes et 49 secondesvous voulez alors d'ailleurs si vous exécutez là vous allez voir que le message le message instanciation il va s'afficher une seule fois vous voyez
+1:20:571 heure, 20 minutes et 57 secondesmême si j'ai appelé la méthode GET instance plusieurs fois le message s'affiche une seule fois
+1:21:071 heure, 21 minutes et 7 secondes[Rires]
+1:21:151 heure, 21 minutes et 15 secondessi vous la trouvez vous pouvez la créer vous-même si vous voulez
+1:21:231 heure, 21 minutes et 23 secondesj'ai pas regardé dans la banque qu'est-ce qu'il le fait bien bon si vous vous l'avez pas vous la créer vous-même
+1:21:311 heure, 21 minutes et 31 secondesvous créez une annotation voilà alors d'ailleurs quand on va faire la partie AOP programmation orientée ASP
+1:21:391 heure, 21 minutes et 39 secondesdonc on va créer des annotations des exemples des exercices et bah tiens c'est un exercice que je vais vous donner à faire
+1:21:491 heure, 21 minutes et 49 secondesalors donc ici ça c'est le singleton une autre façon de créer le singleton c'est de ne pas mettre le bloc statique
+1:21:571 heure, 21 minutes et 57 secondesdonc l'avantage l'avantage des blocs statiques c'est quoi c'est que vous êtes sûr que dès que la classe est chargée en mémoire et il est instable la deuxième
+1:22:061 heure, 22 minutes et 6 secondessolution c'est de supprimer le bloc statique mais par contre ici quand vous appelez la méthode guette instance vous faites le test
+1:22:141 heure, 22 minutes et 14 secondesif account if account c'est légal nul c'est à dire s'il n'est pas instancié
+1:22:231 heure, 22 minutes et 23 secondesje vais profiter pour l'instant c'est égal new instance alors ici donc il est qu'un autre
+1:22:331 heure, 22 minutes et 33 secondesvariable final donc ici
+1:22:451 heure, 22 minutes et 45 secondesalors ça c'est le bloc statique donc c'est à dire les variables finales donc soit que vous voulez ici dans le bloc statique là dans cette instance là donc
+1:22:531 heure, 22 minutes et 53 secondesil faut supprimer le mot clé final donc je vais l'instant c'est
+1:23:011 heure, 23 minutes et 1 secondedans ce cas là je retourne voilà et je laisse ça c'est à dire que c'est les c'est les
+1:23:081 heure, 23 minutes et 8 secondesnuls je vais l'installer et je retourne mais s'il n'est pas nul ça sert je vais pas reprendre ce cas-là et je retourne à l'instant ce qui est déjà créé
+1:23:171 heure, 23 minutes et 17 secondeset ça donne le même résultat ici alors d'ailleurs c'est si vous regardez le bloc ici donc ici
+1:23:271 heure, 23 minutes et 27 secondes5 le temps
+1:23:381 heure, 23 minutes et 38 secondesl'application vous allez voir la même chose vous avez un seul message donc vous avez ici donc
+1:23:471 heure, 23 minutes et 47 secondesdeux implémentations une basée sur le une qui va sur le bloc statique c'est à
+1:23:551 heure, 23 minutes et 55 secondesdire on initialise le temps dans le bloc statique et la deuxième on le fait directement dans la méthode la méthode
+1:24:031 heure, 24 minutes et 3 secondesc'est-à-dire get instance qui permet de retourner l'instance
+1:24:181 heure, 24 minutes et 18 secondesvous pouvez également faire ça également mais le seul problème si vous le faites vous le faites ici c'est qu'il n'y a pas de contrôle
+1:24:261 heure, 24 minutes et 26 secondespar exemple si vous voulez construire établer une connexion vers la base de données le single tant connection il
+1:24:341 heure, 24 minutes et 34 secondesfaut faire un catch obligatoire n'est-ce pas donc c'est-à-dire ici tu peux pas créer directement égale new connexion ici pourquoi tout simplement parce que
+1:24:431 heure, 24 minutes et 43 secondesen tant que attribut quand il s'agit d'un cas simple comme ça vous pouvez faire également tout à fait vous pouvez l'initialiser
+1:24:501 heure, 24 minutes et 50 secondesc'est-à-dire au début mais généralement l'instant quand vous vous instancez un objet en instant c'est un objet souvent
+1:25:001 heure et 25 minutesparfois il faut faire du travail cas sur la au fait un test sur une c'est-à-dire avant d'instanti il faut le paramétrer
+1:25:081 heure, 25 minutes et 8 secondesparce qu'en fait vous instancier et vous le configurez c'est à dire je peux créer une instance et après je peux dire par exemple mon
+1:25:161 heure, 25 minutes et 16 secondessingletons il fait ça d'accord ça je le configure c'est quoi ça
+1:25:241 heure, 25 minutes et 24 secondesmaintenant c'est que mon instance dès qu'il est initialisé automatiquement il va il va la configurer il va la charger avec des données exemplaire alors dans
+1:25:331 heure, 25 minutes et 33 secondesmon cas ici dans mon cas ici donc je n'ai pas besoin de faire ça parce que je sais que l'instance dès
+1:25:411 heure, 25 minutes et 41 secondesqu'il est il démarre il va il va la configurer donc voilà la raison pour laquelle
+1:25:481 heure, 25 minutes et 48 secondesgénéralement au niveau du singletons on le fait dans soit dans le bloc statique parce qu'en fait il y a les exceptions
+1:25:561 heure, 25 minutes et 56 secondesil y a l'initialisation il y a la configuration d'objets est-ce que c'est clair pour le cas de
+1:26:031 heure, 26 minutes et 3 secondessingleton et les filles j'entends pas les voix des
+1:26:141 heure, 26 minutes et 14 secondesfilles alors c'est quoi ça
+1:26:221 heure, 26 minutes et 22 secondeson est lundi voilà vous êtes là je vois
+1:26:441 heure, 26 minutes et 44 secondesalors de temps en temps oui oui mais ça me fait ça me fait du bien d'entendre de temps en temps que vous êtes que vous
+1:26:531 heure, 26 minutes et 53 secondesêtes là
+1:26:561 heure, 26 minutes et 56 secondes[Musique]
+1:27:101 heure, 27 minutes et 10 secondesnon mais oui non ton spring scope c'est juste
+1:27:181 heure, 27 minutes et 18 secondesc'est à dire si vous voulez lui demander lui de créer une seule instance c'est à dire
+1:27:241 heure, 27 minutes et 24 secondessi vous mettez scopez si vous mettez scope = session il va vous créer une instance par session par
+1:27:321 heure, 27 minutes et 32 secondesutilisateur mais ça c'est pas le c'est pas le c'est pas une annotation qui génère comme à l'écart de Builder de le
+1:27:411 heure, 27 minutes et 41 secondespattern Singleton c'est différent
+1:27:481 heure, 27 minutes et 48 secondesalors pour terminer ce pattes là donc vous voyez ici donc le bloc statique je l'ai supprimé tout à l'heure mais je
+1:27:551 heure, 27 minutes et 55 secondesvais quand même le mettre en commentaire ici statique alors
+1:28:071 heure, 28 minutes et 7 secondesnew quand implémentation ça c'est le bloc statique
+1:28:141 heure, 28 minutes et 14 secondeset dans ce cas là en principe maintenant vous pouvez garder celui-là c'est pas nécessaire mais quand même
+1:28:221 heure, 28 minutes et 22 secondesvous le laissez mais dans ce cas là ici on peut pas mettre final mais si vous voulez être vraiment dans les normes
+1:28:291 heure, 28 minutes et 29 secondesêtre circuler il est initialiser une seule fois il faut ajouter final et si vous ajoutez final ça il faut le
+1:28:371 heure, 28 minutes et 37 secondessupprimer donc vous pouvez pas faire ça ici alors ça je le mets en commentaire
+1:28:451 heure, 28 minutes et 45 secondesplus besoin voilà alors ça c'est pour le test alors maintenant pour je reste toujours dans
+1:28:541 heure, 28 minutes et 54 secondesle pâté en 5 le temps alors maintenant si vous travaillez maintenant les problèmes commencent si vous travaillez avec le patin singleton dans un
+1:29:031 heure, 29 minutes et 3 secondesenvironnement multifrêt c'est à dire quand vous avez plusieurs instances qui utilisent plusieurs toilettes qui utilisent un singleton
+1:29:131 heure, 29 minutes et 13 secondesalors vous allez tomber dans des problèmes qui sont très connus dans les touristes c'est la synchronisation de
+1:29:211 heure, 29 minutes et 21 secondesjustement je vais vous montrer l'exemple ici et ça serait l'occasion en quelque sorte de rappeler de rappeler en fait
+1:29:281 heure, 29 minutes et 28 secondesaussi l'utilisation des toilettes dans Java alors je crois que j'ai un slide
+1:29:371 heure, 29 minutes et 37 secondesje crois que c'est un slide ici dans le cours
+1:29:471 heure, 29 minutes et 47 secondessystème distribué programmation réseau
+1:30:011 heure, 30 minutes et 1 secondeil faut comprendre ce qui est derrière effectivement mais il faut l'ajouter à quel niveau et tout ça donc je vais vous expliquer voilà
+1:30:091 heure, 30 minutes et 9 secondesalors déjà il faut comprendre il faut comprendre une chose c'est que là pour le moment on utilise
+1:30:171 heure, 30 minutes et 17 secondesune simple application alors on utilise une simple application c'est à dire qui est mon autorité qui
+1:30:251 heure, 30 minutes et 25 secondesutilise un seul trade mais dans la pratique c'est que quand vous lancez une application alors chaque application lance un processus
+1:30:341 heure, 30 minutes et 34 secondeset dans chaque processus si vous voulez traiter plusieurs tâches en parallèle comme par exemple si vous voulez créer un serveur quand un serveur vous avez
+1:30:421 heure, 30 minutes et 42 secondesplusieurs clients qui se connectent et pour chaque client il faut utiliser Internet pour traiter sa requête
+1:30:511 heure, 30 minutes et 51 secondesil y a plusieurs trades qui vont être utilisés donc pour pouvoir exécuter plusieurs plusieurs trades en parallèle
+1:31:011 heure, 31 minutes et 1 secondesi vous voulez exécuter plusieurs tâches en parallèle et bien il faut utiliser les toilettes donc ce qui fait que quand chaque application va créer des
+1:31:091 heure, 31 minutes et 9 secondestoilettes c'est une tâche à exécuter en parallèle qu'est-ce qui se passe il se passe que vous avez tous les trades ils arrivent vers l'os dans une file
+1:31:171 heure, 31 minutes et 17 secondesd'attente et après c'est le système d'exploitation qui va gérer l'ordonnancement de site pour accéder aux ressources
+1:31:241 heure, 31 minutes et 24 secondesnotamment le CPU donc à un moment donné des moments qui est un seul CPO s'il y a un souci Pio généralement il y a une seule file d'attente
+1:31:331 heure, 31 minutes et 33 secondesqui va être géré par l'os et ce qui fait que entrée il va un moment donné un instant donné il y a un seul truc qui va
+1:31:411 heure, 31 minutes et 41 secondesutiliser le CPU il va exécuter un certain nombre de temps il va l'utiliser un certain nombre de temps qui est très c'est des millisecondes vraiment et
+1:31:491 heure, 31 minutes et 49 secondesaprès il revient il attend il va laisser la place à notre Tourette qui va exécuter quelques milliers de secondes qui revient c'est à tour de rôle
+1:31:571 heure, 31 minutes et 57 secondeset quand on aurait passé on revient vers l'autoroute 1 qui continue à exécuter ses instructions bah ça c'est le multiplexage c'est tout simplement
+1:32:051 heure, 32 minutes et 5 secondesl'ordonnancement des moments qui a un seul CPU et après il y a une seule unité arithmétique et logique donc forcément donc tous les
+1:32:131 heure, 32 minutes et 13 secondestrait devant il faut doivent se synchroniser pour je ne peux pas un moment donné tous les trades accède en même temps aussi puis un instant donné
+1:32:221 heure, 32 minutes et 22 secondesil y a un seul qui utilise le CPU et donc mais par contre si vous avez un
+1:32:301 heure, 32 minutes et 30 secondesordinateur qui contient plusieurs plusieurs Scipio c'est-à-dire plusieurs cœurs par exemple un ordinateur qui contient quatre coeurs ça veut dire que
+1:32:391 heure, 32 minutes et 39 secondestechniquement parlant c'est vous allez avoir quatre files d'attente c'est-à-dire l'os donc chaque trade il
+1:32:451 heure, 32 minutes et 45 secondesva utiliser un CPU c'est à dire chaque fil date c'est-à-dire pour chaque cpio il va écrire une file d'attente donc ce
+1:32:531 heure, 32 minutes et 53 secondesqui fait que généralement un traite quand il accès quand il est démarré généralement il est affecté un seul suppo donc c'était un truc n'utilise pas
+1:33:021 heure, 33 minutes et 2 secondesde Scipio il est exploite un seul donc ce qui fait que si vous avez une machine parallèle qui contient beaucoup de CPU
+1:33:101 heure, 33 minutes et 10 secondesvous avez intérêt à utiliser plusieurs traits dans votre application pour accélérer l'exécution de l'application c'est comme ça vous pouvez exploiter
+1:33:191 heure, 33 minutes et 19 secondesplusieurs CPU sinon si vous utilisez un seul trade c'est que vous exploitez un seul CPU
+1:33:251 heure, 33 minutes et 25 secondesalors maintenant donc je rappelle je rappelle que pour créer un trade généralement vous avez syntaxiquement
+1:33:331 heure, 33 minutes et 33 secondesparlant vous avez de façon de faire soit vous créez un une classe qui Xtend qui irrite de la classe trade et dans
+1:33:411 heure, 33 minutes et 41 secondeslaquelle vous allez redéfinir la méthode run donc vous créez une alors je cherche ma
+1:33:521 heure, 33 minutes et 52 secondessouris elle est là donc vous créez une classe
+1:34:131 heure, 34 minutes et 13 secondesvoilà donc vous créez une classe qui irrite de la classe trade et dans laquelle je redéfinis la méthode run généralement entre généralement il
+1:34:221 heure, 34 minutes et 22 secondesexécute une boucle souvent donc vous allez trouver toujours des boucles comme ça wild true et après vous trouvez le code du trade
+1:34:291 heure, 34 minutes et 29 secondesou bien la deuxième façon c'est de créer une classe qui implémente l'interface renable alors la nouvelle c'est une interface fonctionnelle qui contient un
+1:34:361 heure, 34 minutes et 36 secondesseul méthode il faut redéfinir la méthode vous mettez la même chose vous écrivez le code que votre trade doit exécuter
+1:34:431 heure, 34 minutes et 43 secondesc'est-à-dire le code de la tâche alors maintenant pour pouvoir utiliser ça donc dans la méthode Main par exemple
+1:34:511 heure, 34 minutes et 51 secondespour créer donc un trade donc qui va exécuter ce corps là il va tout simplement je vais utiliser new task
+1:34:591 heure, 34 minutes et 59 secondesimplémentation 1 je vais créer un objet de cette classe je sais très bien que quand je crée un objet de cette classe
+1:35:071 heure, 35 minutes et 7 secondesil y a automatiquement création d'un trade donc à chaque fois que j'instance et la classe task implémentation 1 il
+1:35:141 heure, 35 minutes et 14 secondescrée un trade et maintenant le trade pour le démarrer il faut invoquer la méthode start alors start qu'est-ce qu'il fait il fait
+1:35:221 heure, 35 minutes et 22 secondesdeux choses d'abord start il va démarrer le Tourette au niveau système parce que donc c'est la seule méthode qui permet de faire passer le trade à l'état
+1:35:301 heure, 35 minutes et 30 secondesexécutable c'est-à-dire pour que le trade passe à cette file d'attente là pour attendre son tour il faut à invoquer la méthode start donc ça c'est
+1:35:391 heure, 35 minutes et 39 secondesil démarre le trade il est la deuxième chose c'est que la méthode start fait directement appel à la méthode run c'est-à-dire que vous appelez la méthode
+1:35:471 heure, 35 minutes et 47 secondesstart c'est automatiquement la méthode rang qui va s'exécuter et cette méthode là quand il s'exécute il n'est pas
+1:35:551 heure, 35 minutes et 55 secondesbloquante c'est-à-dire quand vous mettez ces new task implémentation point start automatiquement vous lancez l'exécution
+1:36:021 heure, 36 minutes et 2 secondesde la méthode de cet objet là mais je vais pas attendre jusqu'à ce que la méthode rend de cet objet se termine pour passer à autre chose donc je fais
+1:36:111 heure, 36 minutes et 11 secondesStart et je peux passer directement ici je peux faire encore news je peux créer plusieurs start alors
+1:36:181 heure, 36 minutes et 18 secondestous ces à chaque fois que j'appelle ça je lance un traitement parallèle donc c'est à dire si je fais nude trade
+1:36:251 heure, 36 minutes et 25 secondesimplémentation un point start je le fais trois fois la je lance trois toilettes qui vont s'exécuter en parallèle donc là
+1:36:331 heure, 36 minutes et 33 secondesindépendant de l'autre donc ça c'est pour instancier ça c'est pour utiliser donc pour créer des
+1:36:401 heure, 36 minutes et 40 secondestoilettes en utilisant cette syntaxe là
+1:37:151 heure, 37 minutes et 15 secondesalors vous arrivez à voir la totalité de l'écran donc ici donc là j'instance ici de
+1:37:261 heure, 37 minutes et 26 secondesclasse là la deuxième façon de faire c'est si vous voulez utiliser cette syntaxe là dans ce cas-là il faut utiliser news il faut
+1:37:341 heure, 37 minutes et 34 secondescréer un et vous lui transmettez l'objet tous les transmettre un objet de type ranable donc il va falloir lui transmettre un
+1:37:431 heure, 37 minutes et 43 secondesobjet d'une classe qui est implémente l'interface à l'anime c'est pour cela vous voyez ici new trade qu'est-ce que je lui transmets je lui
+1:37:521 heure, 37 minutes et 52 secondestransmets donc new task implémentation 2 c'est-à-dire et après j'appelle la méthode start donc
+1:38:011 heure, 38 minutes et 1 secondeautomatiquement la méthode start va démarrer le Toad et il exécute la méthode reine de cette classe c'est là
+1:38:091 heure, 38 minutes et 9 secondesdonc vous avez techniquement parlant vous avez deux façons pour lancer les toilettes soit vous instancez une classe qui irritée de la classe trade la
+1:38:161 heure, 38 minutes et 16 secondesdeuxième c'est de d'instancer la classe Suède et directement voulu transmettez un objet de type ranable alors comme
+1:38:231 heure, 38 minutes et 23 secondesl'interface contient une méthode fonctionnelle ben je peux le faire directement comme ça
+1:38:301 heure, 38 minutes et 30 secondesavec l'expression lambda donc je peux utiliser new trade et je transmets une fonction lambda et dans laquelle je mets
+1:38:391 heure, 38 minutes et 39 secondesdirectement le code mais là il faut pas oublier de mettre cet article
+1:38:481 heure, 38 minutes et 48 secondesje lance donc ça c'est si vous laissez la méthode de Rennes ici je redéfinis la méthode de Jane comme exactement là et
+1:38:561 heure, 38 minutes et 56 secondesje fais la même chose ici donc ça c'est juste pour un petit rappel alors je vais essayer d'appliquer ça
+1:39:021 heure, 39 minutes et 2 secondespour regarder pour un peu parler de du problème de synchronisation de le cas de singletons
+1:39:131 heure, 39 minutes et 13 secondesalors qu'est-ce que je vais faire alors ce que je vais faire c'est que c'est posant dans la méthode ici mais une
+1:39:241 heure, 39 minutes et 24 secondesdes moments ici donc j'ai un singleton alors ça je n'ai plus la peine de mettre ça
+1:39:321 heure, 39 minutes et 32 secondesje vais effacer ça pourquoi
+1:39:451 heure, 39 minutes et 45 secondesc'est un peu bizarre parce que mon clavier il est bloqué pourquoi il est bloqué
+1:40:071 heure, 40 minutes et 7 secondesje crois que je l'ai désactivé sans le savoir et désactiver le clavier à cause de cette
+1:40:141 heure, 40 minutes et 14 secondesnon ça c'est pas ça
+1:40:371 heure, 40 minutes et 37 secondesqui m'a posé problème c'est tablette graphique
+1:40:451 heure, 40 minutes et 45 secondesqui est posé problème voilà il y a quelque chose ici cette application là
+1:40:531 heure, 40 minutes et 53 secondesdans laquelle je devrais avoir donc ça c'est tablette
+1:41:221 heure, 41 minutes et 22 secondesmais ça marche normalement c'est le clavier marche maintenant ça marche
+1:41:321 heure, 41 minutes et 32 secondesalors donc je reviens ici dans mon application je vais supprimer ça
+1:41:401 heure, 41 minutes et 40 secondesalors maintenant je vais lancer alors j'ai pas compris parce que j'ai
+1:41:471 heure, 41 minutes et 47 secondesbesoin d'afficher ça je supprime que ça ici
+1:41:561 heure, 41 minutes et 56 secondesj'affiche ici la liste des comptes voilà c'est comme ça
+1:42:051 heure, 42 minutes et 5 secondesalors ce que je vais faire c'est que je vais revenir à mon single le temps alors mon single le temps contient la
+1:42:131 heure, 42 minutes et 13 secondesméthode ici donc j'ai fait populer d'État donc ça j'ai ignoré pas de problème donc ce qui fait que ici dans mon
+1:42:231 heure, 42 minutes et 23 secondesapplication voilà je vais appeler la quantitori populaire
+1:42:321 heure, 42 minutes et 32 secondesalors imaginez que je vais lancer plusieurs toilettes qui permettent d'exécuter d'utiliser le même objet acanthe répositoris c'est-à-dire vous avez plusieurs trucs qui partagent le
+1:42:401 heure, 42 minutes et 40 secondesmême objet je vais utiliser fort par exemple
+1:42:471 heure, 42 minutes et 47 secondeset je vais lancer dead alors pour lancer des trucs je vais utiliser new bon la syntaxe la plus simple c'est d'utiliser
+1:42:541 heure, 42 minutes et 54 secondesla classe news et il faut lui transmettre tout simplement un objet si vous voulez vous mettre new
+1:43:031 heure, 43 minutes et 3 secondeset vous mettez point start mais je sais très bien quand vous mets avec les expressions lambda vous avez quelque chose comme ça
+1:43:121 heure, 43 minutes et 12 secondesdonc c'est à dire tout simplement pour créer un trade pour lancer un truc je peux utiliser new trade et je lui transmets une fonction
+1:43:211 heure, 43 minutes et 21 secondesqui permet de faire un traitement et pour démarrer le solide bien sûr il faut appeler la méthode point start alors ce code là que vous voyez là il va
+1:43:301 heure, 43 minutes et 30 secondeslancer dites Fred il va les démarrer mais pour le moment qu'est-ce qu'ils vont faire allez imaginez que les deux ils vont utiliser le même sanglotant
+1:43:381 heure, 43 minutes et 38 secondesrepositori populaire donc ça veut dire que techniquement ici vous allez avoir des tweets chacun va
+1:43:461 heure, 43 minutes et 46 secondesexécuter populaire cette méthode là que nous avons ici
+1:43:551 heure, 43 minutes et 55 secondesc'est celle là je sais que populer des Delphine une boucle qui permet de d'ajouter dans d'ajouter des comptes ça veut dire que techniquement parlant
+1:44:031 heure, 44 minutes et 3 secondesc'est que les trades ils vont c'est-à-dire la méthode populaire va s'exécuter combien de fois
+1:44:121 heure, 44 minutes et 12 secondesil faut alors 10 fois donc chaque trade il va l'exécuter une fois mais d'une manière parallèle c'est-à-dire que tous les trades ils vont accéder à la méthode
+1:44:201 heure, 44 minutes et 20 secondesen même temps ils vont rentrer tous les trucs vont faire leur boucle et après ils vont ils vont faire ce travail là en parallèle alors
+1:44:291 heure, 44 minutes et 29 secondeson va regarder il vous allez voir un phénomène qui est très intéressant à voir alors ici donc ce que je vais faire pour un peu voir un peu les choses clairement
+1:44:371 heure, 44 minutes et 37 secondesdans la méthode populaire d'État je vais les laisser donc le trade une fois qu'il termine la boucle fort ici à la fin de
+1:44:451 heure, 44 minutes et 45 secondesla boucle je vais tenter d'afficher quelque chose je vais afficher par exemple ici je sais très bien que à chaque fois
+1:44:521 heure, 44 minutes et 52 secondesque j'ajoute un compte avec SAVE je sais que safe qu'est-ce qu'il fait la méthode save il incrémente le nombre de
+1:45:001 heure et 45 minutesdeux comptes donc ici le nombre de contre il y a plusieurs trucs qui accèdent en même temps pour incrémenter le nombre de comptes parce que à chaque fois qu'on
+1:45:091 heure, 45 minutes et 9 secondesfait un sac on va incrémenter le nombre de comptes il dit quoi donc ici je vais afficher le nombre de comptes par exemple ici déjà
+1:45:181 heure, 45 minutes et 18 secondesle trade une fois qu'il termine je vais afficher le nom du trade alors pour afficher le nom d'entrée si vous utilisez Fred point que
+1:45:281 heure, 45 minutes et 28 secondesen et ici donc je vais afficher ici le
+1:45:361 heure, 45 minutes et 36 secondesc'est à dire le nombre le compteur alors ici à
+1:45:431 heure, 45 minutes et 43 secondes40 40 le compteur égal à quoi égal c'est à 40
+1:45:511 heure, 45 minutes et 51 secondes40 c'est à dire celui qu'on a créé et je vais afficher également quand l'autorité termine il va
+1:46:001 heure et 46 minutesm'afficher size c'est-à-dire le nombre de comptes qui se trouve dans la liste c'est à dire à 40 Maps
+1:46:171 heure, 46 minutes et 17 secondesalors tout ça c'est un affichage qui se fait pour chaque parce que tous les traits ils vont travailler en même temps
+1:46:261 heure, 46 minutes et 26 secondespour faire ça alors techniquement parlant si tout se passe si c'est-à-dire les choses se produit normalement
+1:46:341 heure, 46 minutes et 34 secondesd'après vous il y a combien de compte qu'on va créer à la fin parce qu'il y a des fraises et chaque
+1:46:411 heure, 46 minutes et 41 secondestrade il va créer 10 ce qui fait que à la fin je dois atteindre le final quand tous les traits
+1:46:491 heure, 46 minutes et 49 secondesdevant terminer le travail c'est à quand il devrait être égal à 100 c'est ça alors
+1:46:561 heure, 46 minutes et 56 secondesmaintenant on va regarder vous allez trouver quelque chose de bizarre alors ici donc je vais déjà faire je
+1:47:041 heure, 47 minutes et 4 secondesvais pas faire ça ici parce que je le fais ici maintenant je vais bloquer ici mon application avec système.in.rite
+1:47:171 heure, 47 minutes et 17 secondesparce que si je fais pas ça alors je fais tout rose exception et si si je fais pas ça bon ici donc je
+1:47:241 heure, 47 minutes et 24 secondesdemande à l'utilisateur de taper une touche tout simplement
+1:47:471 heure, 47 minutes et 47 secondesdonc pour attendre parce qu'en fait ici quand je fais je lance les toilettes c'est les toilettes quand vous faites stars c'est des choses qui ne sont pas bloquantes c'est-à-dire quand vous
+1:47:551 heure, 47 minutes et 55 secondeslancez automatiquement il veut passer là à la suite pour afficher donc moi je vais attendre je vais bloquer ici jusqu'à ce que tous les tous les termine
+1:48:021 heure, 48 minutes et 2 secondeset après je vais afficher le résultat alors j'exécute alors ici donc je vois quelque chose
+1:48:111 heure, 48 minutes et 11 secondesregardez déjà si à la fin regardez moi ça c'était ce soir là vous
+1:48:221 heure, 48 minutes et 22 secondesavez dit trade vous avez ici tous les deux déjà les noms déjà l'affichage c'est à
+1:48:301 heure, 48 minutes et 30 secondesdire parce que tous les traits vont rentrer en même temps dans la méthode en parallèle
+1:48:381 heure, 48 minutes et 38 secondeset tous les trades vont commencer à faire des boucles ils vont rentrer et après chacun tout
+1:48:451 heure, 48 minutes et 45 secondesils vont rentrer donc chacun par exemple le premier va m'afficher ça le deuxième m'afficher son nom ici donc vous voyez donc tous les trucs vont déjà afficher
+1:48:541 heure, 48 minutes et 54 secondesleur nom chacun et après on va afficher chaque trade il va afficher par exemple le 4 et plutôt le trade il va afficher
+1:49:021 heure, 49 minutes et 2 secondeschacun il va afficher le nombre parce que quand il termine le travail lui par exemple là quand il a terminé le travail
+1:49:091 heure, 49 minutes et 9 secondespour ruer la laisser le compteur à la fin c'est 91 celui-là il a terminé ses boucles et il est sorti quand par
+1:49:181 heure, 49 minutes et 18 secondesexemple le compteur = 70 77 et là je vois ici celui-là il est
+1:49:251 heure, 49 minutes et 25 secondessorti quand le illégal à 100 et c'est donc a priori il y a pas de
+1:49:321 heure, 49 minutes et 32 secondessouci alors maintenant vous voyez ici size par contre tous les trades à m'ont donné les
+1:49:401 heure, 49 minutes et 40 secondesaffiches 98 ça vient il y a quelque chose qui cloche donc si maintenant je tape une touche
+1:49:481 heure, 49 minutes et 48 secondespour afficher le reste un caractère alors maintenant je vais voir mes
+1:49:561 heure, 49 minutes et 56 secondescomptes alors déjà je vois les comptes regarder le Heidi le dernier compte
+1:50:041 heure, 50 minutes et 4 secondeset là combien il a le ID = 99 alors sauf que ici il va falloir que j'affiche
+1:50:121 heure, 50 minutes et 12 secondesparce que il va falloir que j'affiche tous les comptes il faut s'assurer que j'ai affiché tous les comptes ici
+1:50:321 heure, 50 minutes et 32 secondesà chaque fois vous exécutez là vous voyez donc là il est tombé sur son là c'est à priori avait pas de problème si
+1:50:401 heure, 50 minutes et 40 secondesj'aurais exécute une deuxième fois 100 je réexécute une deuxième fois vous
+1:50:511 heure, 50 minutes et 51 secondesvoyez ça c'est égal 97 et quand je fais ça
+1:51:031 heure, 51 minutes et 3 secondesalors c'est encore une exception va comprendre ça
+1:51:101 heure, 51 minutes et 10 secondesalors j'aurais exécute pas de problème le dernier c'est ça j'aurais exécuté c'est à dire un risque
+1:51:191 heure, 51 minutes et 19 secondesd'avoir des erreurs terribles et vous comprendrez jamais c'est quoi l'origine alors je réexécute
+1:51:261 heure, 51 minutes et 26 secondesalors là encore on n'a pas on n'a pas on a que 99 et quand on est sorti donc on
+1:51:341 heure, 51 minutes et 34 secondesest sorti avec son et si j'essaie d'afficher je vois le dernier session il y a pas de problème
+1:51:441 heure, 51 minutes et 44 secondeslà ça = 80 alors account ici c'est 4 donc ça c'est le maximum 600 et pas ceci
+1:51:591 heure, 51 minutes et 59 secondesalors je fais la même chose alors là il y a pas de problème bref donc vous pouvez exécuter plusieurs
+1:52:061 heure, 52 minutes et 6 secondesfois et surtout si votre machine est chargée c'est-à-dire si vous avez dans votre application votre machine beaucoup de trade qui s'exécute ça veut dire que
+1:52:141 heure, 52 minutes et 14 secondeschaque télé il a tant quelques fractions de seconde pour accéder aux ressources voyez donc ici à 40 par exemple le
+1:52:201 heure, 52 minutes et 20 secondesnombre de quand il est à 99 il n'est pas à 100 il est à 99 ça veut
+1:52:291 heure, 52 minutes et 29 secondesdire on a raté quelque chose l’incrémentation au lieu de l'incrémenter deux fois il a été incrémenté une seule une seule fois
+1:52:381 heure, 52 minutes et 38 secondesje vois ici les comptes alors là vous voyez donc ici il me pose il y a un problème ici alors maintenant maintenant
+1:52:451 heure, 52 minutes et 45 secondesil faut se poser la question c'est quoi l'origine de ce problème alors je vais vous l'expliquer
+1:52:541 heure, 52 minutes et 54 secondesalors je vais je reviens oui je reviens au support
+1:53:141 heure, 53 minutes et 14 secondesinsertion
+1:53:361 heure, 53 minutes et 36 secondesest-ce que vous me suivez vraiment comprendre quelque chose
+1:53:461 heure, 53 minutes et 46 secondesque l'ingénieur doit comprendre est-ce que il y a beaucoup de gens qui s'intéressent pas à ça mais au final parfois vous allez voir il y a des
+1:53:551 heure, 53 minutes et 55 secondeserreurs de calcul dans votre application il vous ne serez jamais c'est quoi l'origine de l'erreur alors c'est tout simplement qu'est-ce qui se passe regardez bien
+1:54:041 heure, 54 minutes et 4 secondesalors ici donc j'ai un seul objet unique un seul objectif unique qui est qui est donc
+1:54:301 heure, 54 minutes et 30 secondescette tablette là j'ai l'impression qu'elle est
+1:54:411 heure, 54 minutes et 41 secondesvoilà alors qu'est-ce que j'ai ici donc j'ai un seul un seul objet
+1:54:481 heure, 54 minutes et 48 secondesalors un seul objet qui est le singleton dans mon cas c'est le ma classe et banque repositoris
+1:54:571 heure, 54 minutes et 57 secondes[Musique]
+1:55:131 heure, 55 minutes et 13 secondesc'est quoi c'est la RAM on sait la mémoire donc c'est un objet qui se trouve au
+1:55:201 heure, 55 minutes et 20 secondesniveau de la RAM pas de problème je sais que à repositori il contient un attribut qui s'appelle acaquant j'ai appelé à 40
+1:55:291 heure, 55 minutes et 29 secondes40 à 40 16 ou bien 40
+1:55:371 heure, 55 minutes et 37 secondesalors cette variable là un moment donné il est à 0 et je sais très bien que ici quelque
+1:55:451 heure, 55 minutes et 45 secondespart j'ai maintenant plusieurs toilettes des toilettes T1
+1:55:541 heure, 55 minutes et 54 secondesT2 etc jusqu'à 10 j'ai une dizaine de toilettes qui tente
+1:56:031 heure, 56 minutes et 3 secondesdes deux alors tout de suite je leur donne le même objet c'est à dire tout aussi tous les deux je
+1:56:111 heure, 56 minutes et 11 secondesvais leur donner le même objet
+1:56:361 heure, 56 minutes et 36 secondesessayer de la concurrence la concurrence c'est à dire tous les trades vont devoir exécuter la même la même méthode
+1:56:461 heure, 56 minutes et 46 secondeset je sais que la méthode populaire d'État et l'appel à Save et save un moment donné et pour déterminer le
+1:56:541 heure, 56 minutes et 54 secondesID le Heidi de chaque compte qu'est-ce qu'il fait la mitose plus plus
+1:57:121 heure, 57 minutes et 12 secondesdonc c'est à dire vous avez ici tous les trades à un moment donné les il peut va arriver en même temps vers la
+1:57:211 heure, 57 minutes et 21 secondesmême instruction c'est-à-dire tout ce truc là à un moment donné ils vont arriver chacun il veut incrémenter le nombre de comptes
+1:57:281 heure, 57 minutes et 28 secondesc'est-à-dire que tous les trait devant essayer d'incrémenter la variable alors maintenant maintenant ça veut dire quoi
+1:57:371 heure, 57 minutes et 37 secondesincrémenter ça veut dire quoi incrémenter une variable
+1:57:551 heure, 57 minutes et 55 secondesmais attention attention il faut pas oublier que dans la base
+1:58:031 heure, 58 minutes et 3 secondesvous avez le CPO alors toutes les opérations arithmiques et logiques ils sont exécutés par le
+1:58:111 heure, 58 minutes et 11 secondesCPO ok à chaque fois que je veux faire une opération l'addition la soustraction n'importe quelle opération arithmétique
+1:58:181 heure, 58 minutes et 18 secondeschirurgique qu'est-ce qu'on fait généralement ici vous avez des trades
+1:58:271 heure, 58 minutes et 27 secondesdonc vous avez des toilettes T1 T2 T3
+1:58:361 heure, 58 minutes et 36 secondesalors ils veulent accéder au CPO et vous savez très bien dans le CPO qu'est-ce qu'il y a l'unité arithmique
+1:58:451 heure, 58 minutes et 45 secondeset logique c'est à dire c'est c'est là où les opérations arithmétiques
+1:58:541 heure, 58 minutes et 54 secondescomme la sangle addition etc etc se font des opérations et logique c'est-à-dire les tests
+1:59:011 heure, 59 minutes et 1 secondeinférieurs supérieurs etc mais à chaque fois que j'ai mis dans le CP vous avez ce qu'on appelle les registres internes
+1:59:101 heure, 59 minutes et 10 secondesdes registres des registres internes alors c'est quoi
+1:59:211 heure, 59 minutes et 21 secondesdes registres et des mémoires c'est des mémoires qui se trouvent à l'intérieur de CPO c'est pas la RAM c'est des mémoires internes dans laquelle le CPU
+1:59:291 heure, 59 minutes et 29 secondesphilosopérations ça veut dire que le CPU si vous voulez par exemple supposons que à 40 ça c'est la RAM
+1:59:451 heure, 59 minutes et 45 secondesalors supposons que dans la RAM vous avez la variable à 40 40
+1:59:541 heure, 59 minutes et 54 secondesà un moment donné = 5 c'est dans la RAM et après donc chaque trade c'est-à-dire
+2:00:032 heures et 3 secondespour incrémenter cette variable là dans la RAM qu'est-ce qu'on fait il faut la ramener c'est à dire cette variable 5
+2:00:122 heures et 12 secondesincrémenter une variable c'est lire la valeur de la variable il faut la stocker le CPO il va d'abord la stocker dans le
+2:00:192 heures et 19 secondesregistre interne il va mettre ici 5 lire modifier une variable ça veut dire lire
+2:00:272 heures et 27 secondesla variable d'abord si le trade il va d'abord lire la variable en utilisant l'adresse mémoire de la variable il faut la ramener à
+2:00:362 heures et 36 secondesl'intérieur il faut la stocker dans le registre interne et après le CPU va exécuter une opération qui est
+2:00:472 heures et 47 secondesça c'est des opérations le CPU et l'opération de l'assembleur Inc ou bien add
+2:00:562 heures et 56 secondesqu'est-ce qu'il fait ad il va il va tout simplement incrémenter la valeur de du registre c'est-à-dire que le supérieur
+2:01:042 heures, 1 minute et 4 secondesquand il va incrémenter la variable il va d'abord calculer la valeur dans le registre donc au départ c'était c'était
+2:01:102 heures, 1 minute et 10 secondes5 il va lui ajouter un ça devient quoi 6 c'est un
+2:01:182 heures, 1 minute et 18 secondeset après qu'est-ce qui reste maintenant il va falloir ramener cette valeur là 6 le résultat il va falloir le ramener vers la RAM
+2:01:272 heures, 1 minute et 27 secondeset cette opération c'est l'écriture incrémenter une variable ça veut dire
+2:01:382 heures, 1 minute et 38 secondeslire la valeur de la RAM la ramener dans un registre interne du CPU l'incrémenté à l'intérieur du registre
+2:01:462 heures, 1 minute et 46 secondesCPU et prendre la valeur du registre et la ramener vers la RAM donc vous avez ici
+2:01:532 heures, 1 minute et 53 secondeslire ride et ça vous avez right c'est ça incrémenté donc tout ça c'est
+2:02:022 heures, 2 minutes et 2 secondesjuste pour incrémenter plus plus à 40 par exemple quand
+2:02:122 heures, 2 minutes et 12 secondesalors maintenant le problème il est où le problème c'est que vous avez d'autres toilettes par exemple qui veulent faire l'opération en même
+2:02:202 heures, 2 minutes et 20 secondestemps qui veulent incrémenter la même variable supposons il y a un premier parce que de toute façon il y a un qui arrive en premier lieu par exemple ce truc T1 on
+2:02:282 heures, 2 minutes et 28 secondesva ralentir un peu tout ça l'autorité 1 il va il a la main sur le CPU qu'est-ce qu'il va faire il va aller chercher la
+2:02:362 heures, 2 minutes et 36 secondesvaleur la valeur il est à 5 il va la ramener il va la lire il va la ramener dans le registre interne il va
+2:02:432 heures, 2 minutes et 43 secondesmettre 5 mais avant de de compléter le calcul il y a un deuxième trait de lui qui veut faire la même chose
+2:02:512 heures, 2 minutes et 51 secondesdonc c'est à dire le il est en train d'incrémenter la valeur 5 et vous avez le touriste T2 et l'accès à
+2:02:592 heures, 2 minutes et 59 secondesla RAM pour lire la valeur de la variable alors le deuxième trade quand il va lire la valeur qu'est-ce qu'il va
+2:03:042 heures, 3 minutes et 4 secondestrouver 5 regardez donc le premier trade il va ramener ici pour lui ils accèdent
+2:03:132 heures, 3 minutes et 13 secondesen même temps lui il va ramener 5 ici et à la fin elle va ramener 6
+2:03:212 heures, 3 minutes et 21 secondesle deuxième trade c'est-à-dire qu'on le premier tour il est en train de d'incrémenter le deuxième trait de lui-même il doit faire
+2:03:292 heures, 3 minutes et 29 secondesla même chose alors qu'est-ce qu'il va trouver parce qu'en fait le premier tour n'a pas encore terminé son travail parce que il y a un temps d'accès au CPU ça dépend de
+2:03:382 heures, 3 minutes et 38 secondesla surcharge de la file d'attente etc mais qu'est-ce qu'il va trouver il va trouver encore il va ramener 5 il va lire 5
+2:03:492 heures, 3 minutes et 49 secondesle deuxième a terminé l'incrémentation il va ramener 6 c'est à dire le premier truc a fait
+2:03:582 heures, 3 minutes et 58 secondesl'incrémentation et la ramener 6 et le deuxième trade il a il a déjà lit la valeur avant qu'il soit modifié donc il
+2:04:052 heures, 4 minutes et 5 secondesa 5 il va l'incrémenter il va l'incrémenter ça devient 6 et quand il ramenait la valeur qu'est-ce
+2:04:132 heures, 4 minutes et 13 secondesqu'il va ramener à la fin c'est 6 alors regardez le départ la valeur était à 5 techniquement parlons j'ai agrémenté la
+2:04:222 heures, 4 minutes et 22 secondesvariable combien de fois si deux fois mais le résultat c'est quoi c'est 6
+2:04:302 heures, 4 minutes et 30 secondeset ça c'est très grave c'est très grave grave grave grave
+2:04:402 heures, 4 minutes et 40 secondesimaginez dans par exemple je prends l'exemple toujours de d'un compte bancaire imaginez que vous avez un
+2:04:472 heures, 4 minutes et 47 secondescompte bancaire un compte bancaire un compte bancaire dans lequel vous avez un solde
+2:04:552 heures, 4 minutes et 55 secondesun solde par exemple 6000 ok un instant donné
+2:05:032 heures, 5 minutes et 3 secondesalors imaginez que il y a deux dans deux agences en même temps il y a deux personnes qui veulent faire
+2:05:122 heures, 5 minutes et 12 secondesun versement de 3000 dirhams dans le même compte en même temps alors j'ai une première
+2:05:202 heures, 5 minutes et 20 secondespersonne qui veut lancer un versement de 3000
+2:05:272 heures, 5 minutes et 27 secondes3000 versement et j'ai une deuxième personne dans un autre agence par exemple qui veut verser 3000
+2:05:352 heures, 5 minutes et 35 secondesimaginez que c'est de requêtes arrivent en même temps vers le serveur les serveurs ça veut dire quoi verser
+2:05:452 heures, 5 minutes et 45 secondesverser ça veut dire que lire la valeur du solde 6000 le ramener vers le
+2:05:532 heures, 5 minutes et 53 secondesregistre interne des microprocesseurs je vais lui ajouter 3000
+2:06:022 heures, 6 minutes et 2 secondesalors ça devient quoi 9000 n'est-ce pas alors je n'ai pas encore mis à jour la
+2:06:112 heures, 6 minutes et 11 secondesvaleur dans la RAM alors que je suis en train d'ajouter 3000 il y a le deuxième trade qui crée
+2:06:192 heures, 6 minutes et 19 secondesqui veut y faire la même opération qu'est-ce qu'il trouve dans le sol il trouve six mille alors que l'opération du versement n'est pas encore terminé il
+2:06:282 heures, 6 minutes et 28 secondestrouve ses 1000 il va prendre 6000 il va encore vers le CPU il va ajouter 3000 salut fils à mille 9000 le premier à
+2:06:352 heures, 6 minutes et 35 secondesterminer il va mettre dans le sol 9000 et le deuxième il a terminé il va mettre dans le centre le sol combien
+2:06:452 heures, 6 minutes et 45 secondes6000 9000 non parce que j'ai pris j'ai trouvé dans la boîte 6000 et après j'ai pris la
+2:06:542 heures, 6 minutes et 54 secondesvaleur de 6000 et je suis parti vers le CPO j'ai ajouté 3000 j'ai ramené 9000 et
+2:07:012 heures, 7 minutes et 1 secondeje mets 9000 dans le dans la boîte mais avant de ramener le 9000 dans la boîte et un autre toilette qui veut faire la même opération qu'est-ce qu'il
+2:07:092 heures, 7 minutes et 9 secondestrouve dans la boîte il trouve neuf 6000 bah il va prendre 6000 il va faire la même chose donc moi donc finalement vous
+2:07:172 heures, 7 minutes et 17 secondesavez effectué deux versements de 3000 normalement le premier versement de 3000 et le deuxième versement ça devrait
+2:07:242 heures, 7 minutes et 24 secondesramener le sol à combien à 12000 mais en fin de compte dans votre sol il
+2:07:322 heures, 7 minutes et 32 secondesy a pas 12 milliards et tout simplement c'est pour un problème de la concurrence vous avez
+2:07:402 heures, 7 minutes et 40 secondesd'autres trades qui accèdent à la même variable un par exemple d'un compte pour la modifier pour ajouter des choses et
+2:07:492 heures, 7 minutes et 49 secondesquand vous avez d'autres qui accède à la même variable pour faire une opération de modification il faut faire attention il faut faire la
+2:07:572 heures, 7 minutes et 57 secondessynchronisation il faut synchroniser la variable il faut synchroniser cette variable là
+2:08:062 heures, 8 minutes et 6 secondesalors cette variable c'est ce qu'on appelle une zone critique alors quand vous avez d'autres qui accède à la même variable en mode modification
+2:08:142 heures, 8 minutes et 14 secondesc'est que l'instruction qui permet de modifier c'est ce qu'on appelle la zone critique il faut mettre un point
+2:08:222 heures, 8 minutes et 22 secondesd'interrogation attention dans un environnement multitraide quand j'ai plusieurs toilettes qui accède à la même variable et qui veulent la modifier et
+2:08:292 heures, 8 minutes et 29 secondesce risque et ce risque c'est que au lieu de de l'incrémenter deux fois finalement je l'incrémente une seule fois c'est ce qui explique pourquoi tout à l'heure
+2:08:372 heures, 8 minutes et 37 secondesnous avons ici alors c'est ce qui explique pourquoi
+2:08:452 heures, 8 minutes et 45 secondesnous avons combien de comptes à la fin c'est-à-dire le nombre de candidats nous avons voilà
+2:08:532 heures, 8 minutes et 53 secondes97 99 au lieu d'avoir au final 100 g 99
+2:09:002 heures et 9 minutesc'est à dire on est tombé dans ce problème là il faut si vous voulez voir vraiment le premier au lieu de mettre 10 vous mettez 1000 et vous allez voir que à la fin vous allez trouver quelque
+2:09:092 heures, 9 minutes et 9 secondeschose un peu de bizarre donc quand vous avez plusieurs toilettes
+2:09:162 heures, 9 minutes et 16 secondesqui utilisent la qui accède à la même variable en mode modification il faut faire la synchronisation alors comment
+2:09:232 heures, 9 minutes et 23 secondesfaire la synchronisation du trade alors faites de façon la première façon c'est de synchroniser
+2:09:302 heures, 9 minutes et 30 secondesla méthode alors il dit que vous dites plusieurs toilettes qui accède à la même méthode bah qu'est-ce que je vais faire donc je
+2:09:382 heures, 9 minutes et 38 secondesvais si vous voulez c'est comme si on met un verrou alors pour le cas par exemple de des systèmes de gestion de base de
+2:09:462 heures, 9 minutes et 46 secondesdonnées sgbd par exemple quand vous faites update la struction appelée
+2:09:532 heures, 9 minutes et 53 secondesça veut dire que select je vais lire la valeur je la ramène vers le microprocesseur je la modifie et je ramène la nouvelle valeur donc ce qui
+2:10:022 heures, 10 minutes et 2 secondesfait que quand je veux faire update congeler la valeur de la variable il est le premier truc qui va lire la variable pour la modification va la
+2:10:102 heures, 10 minutes et 10 secondesverrouiller il va créer ce qu'on appelle un viro sur la variable ce qui fait que quand la variable est verrouillée moi
+2:10:182 heures, 10 minutes et 18 secondestranquillement je peux prendre mon temps pour la modifier donc s'il y a un autre trade qui veut accéder à la variable pour la lire il va attendre il peut pas
+2:10:272 heures, 10 minutes et 27 secondestant que la variable est verrouillée le trade il va attendre jusqu'à ce que la variable soit déverrouillée pour qu'il puisse lire là la valeur mais il dit
+2:10:342 heures, 10 minutes et 34 secondesquoi donc ici c'est la notion de bureau c'est finalement c'est ce qui a écrit c'est ce qui évite ces erreurs là dans les lgbd parce que la méthode Update il
+2:10:422 heures, 10 minutes et 42 secondesfait la synchronisation parce que sinon ça marchera jamais donc ici donc comment le faire dans Java alors dans Java donc vous avez
+2:10:512 heures, 10 minutes et 51 secondesici qu'est-ce qu'on va faire on va synchroniser il y a deux façons de faire soit vous synchronisez la méthode ou
+2:10:592 heures, 10 minutes et 59 secondesbien vous synchroniser l'objet ça veut dire quoi si vous synchronisez
+2:11:072 heures, 11 minutes et 7 secondesvous allez directement vers la méthode là où il y a la zone critique la méthode populaire d'État ici je suppose qu'il y
+2:11:152 heures, 11 minutes et 15 secondesa pas de problème par exemple mais le problème se pose ou quand j'appelle la méthode Save et la méthode save c'est
+2:11:222 heures, 11 minutes et 22 secondeselle qui incrémente ici ça c'est là on incrémente le c'est à dire le compteur pour déterminer par exemple la valeur de
+2:11:312 heures, 11 minutes et 31 secondesaccount ID et bien tout simplement ça c'est la zone critique
+2:11:412 heures, 11 minutes et 41 secondesalors ça c'est une zone critique donc quand vous êtes dans un environnement multitrite parce que ici ici c'est une variable commune alors ici donc c'est
+2:11:502 heures, 11 minutes et 50 secondesquoi la solution c'est d'écrire ici la 5 5 10 je fais synchroniser l'objet
+2:12:012 heures, 12 minutes et 1 secondealors là je vais mettre ici je déclare ma variable avant et je vais faire ici
+2:12:152 heures, 12 minutes et 15 secondesalors synchroniser de 10 et je fais contrôle V directement ici à 40 ID = ça
+2:12:232 heures, 12 minutes et 23 secondesalors que signifie cette écriture alors cette écriture là ça veut dire quoi quand vous avez plusieurs toilettes qui arrivent à la méthode civile peuvent
+2:12:322 heures, 12 minutes et 32 secondesrentrer en même temps mais quand ils arrivent à 5h10 ici on va créer une file
+2:12:382 heures, 12 minutes et 38 secondesd'attente le premier qui va accéder à cette instruction le premier accéder il va verrouiller l'objet alors synchroniser de 10 ça veut dire
+2:12:472 heures, 12 minutes et 47 secondesverrouiller l'objet ok alors donc je crée un virus sur l'objet ça veut dire quoi l'objet 10 la l'objectif c'est toutes ces variables là c'est à dire
+2:12:552 heures, 12 minutes et 55 secondestoutes ces variables de cet objet là y compris cette variable vont être verrouillées donc c'est à dire s'il y a un autre trade qui tant que je n'ai pas
+2:13:032 heures, 13 minutes et 3 secondesterminé c'est ce bloc là le premier qui va accéder à là il doit attendre jusqu'à ce que je termine et ça
+2:13:112 heures, 13 minutes et 11 secondesveut dire quoi terminer l'incrémentation ça veut dire je lis la valeur je l'amène vers le cpuyo je la modifie je ramène la valeur je sors une fois que le sort
+2:13:202 heures, 13 minutes et 20 secondesc'est à ce moment-là que l'objet va être dévoué et l'autre va rentrer donc c'est-à-dire ici on va mettre une synchronisation à ce niveau là donc je
+2:13:292 heures, 13 minutes et 29 secondesne peux pas avoir ici plusieurs trucs qui accèdent à cette variable en même temps est-ce que c'est clair
+2:13:392 heures, 13 minutes et 39 secondesalors ça c'est c'est juste pour rappeler un peu cette problématique des trade parce que forcément alors ici donc si
+2:13:472 heures, 13 minutes et 47 secondesvous faites ça donc on va voir que vous pouvez réexécuter votre application autant de fois que vous voulez
+2:13:562 heures, 13 minutes et 56 secondesalors ici vous allez trouver ce son ici pas de problème alors je dois l'arrêter parce que je
+2:14:062 heures, 14 minutes et 6 secondesl'arrête je l'ai exécuté j'ai pas terminé alors je réexécute alors ici donc a
+2:14:142 heures, 14 minutes et 14 secondesà la fin donc je vais avoir 100 alors vous exécutez vous mettez ça vous avez 100 là c'est à
+2:14:232 heures, 14 minutes et 23 secondesdire que le la zone critique le pronom il est posé maintenant la régler avec ça
+2:14:302 heures, 14 minutes et 30 secondesest-ce que c'est clair alors ça c'est la première solution la synchronisation c'est synchroniser un objet c'est dire au moment quand il y a
+2:14:402 heures, 14 minutes et 40 secondesplusieurs trucs qui accèdent à ce à cette instruction ben je vais synchroniser si supposons que cette instruction là il pose la même le même problème ces instructions posent la même
+2:14:482 heures, 14 minutes et 48 secondeschose je vais les rentrer ici donc je vais dire que c'est à dire que quand le truite arrive
+2:14:572 heures, 14 minutes et 57 secondeslà il doit attendre jusqu'à ce que je termine ça carrément et je passe et là vous allez
+2:15:042 heures, 15 minutes et 4 secondesici parce que la même chose pour ça veut dire quoi ça veut dire que modifier la connexion modifie la collection ça veut dire que
+2:15:122 heures, 15 minutes et 12 secondessi vous avez d'autres trucs qui accéder à la même chose à la méthode Putte en même temps si vous faites pas la synchronisation vous aurez ce problème
+2:15:212 heures, 15 minutes et 21 secondesalors maintenant si vous vous regardez maintenant size ici parce que la 16 en mesure le nombre de
+2:15:272 heures, 15 minutes et 27 secondestrades vous allez toujours trouver son alors ici donc vous avez plusieurs
+2:15:372 heures, 15 minutes et 37 secondestoilettes qui accèdent en même temps qui rentrent en même temps mais quand il rentre ici il se synchronise mais après
+2:15:442 heures, 15 minutes et 44 secondessi vous synchronisez tout ça tout le code de la méthode
+2:16:042 heures, 16 minutes et 4 secondesalors ici donc vous synchroniser c'est-à-dire tout le code de votre méthode vous l'avez synchronisé ça veut dire que finalement c'est que le premier
+2:16:122 heures, 16 minutes et 12 secondestruc qui va rentrer dans la méthode save le premier qui va rentrer dans la méthode save il va tout simplement créer une file
+2:16:202 heures, 16 minutes et 20 secondesd'attente ici c'est les autres va dans vont attendre là au début de la méthode jusqu'à ce que le premier truc termine et laisse la place à l'autre
+2:16:292 heures, 16 minutes et 29 secondesmais sauf que quand vous avez tout le code de la méthode et synchronisé ben tout simplement au lieu de faire ça on va synchroniser tout simplement la méthode
+2:16:382 heures, 16 minutes et 38 secondesdonc c'est à dire pour synchroniser une méthode vous mettez le mot clé 59 donc quand vous utilisez une méthode simple synchronise mais toi c'est à dire que
+2:16:472 heures, 16 minutes et 47 secondestout le code il est synchronisé bon c'est à dire que ici donc vous avez deux solutions soit vous synchronisez le une
+2:16:562 heures, 16 minutes et 56 secondespartie du code ou bien vous synchronisez la méthode alors dans notre cas ici on peut carrément synchroniser
+2:17:042 heures, 17 minutes et 4 secondesla méthode ici on synchronise carrément la méthode populaire par exemple alors si vous faites synchroniser populaires vous allez voir que
+2:17:122 heures, 17 minutes et 12 secondesmaintenant les résultats vont changer c'est pas que les résultats vont changer l'ordre va changer vous allez trouver
+2:17:222 heures, 17 minutes et 22 secondesil vous dit le truc zéro parce que celui de premier qui accède il vous dit moi j'ai terminé mon travail j'ai l'état il est à 10
+2:17:312 heures, 17 minutes et 31 secondesensuite il y a le 9 qui va passer à la méthode parce que la méthode est synchronisée une fois qu'il termine son
+2:17:382 heures, 17 minutes et 38 secondestravail il va laisser la valeur à 20 le troisième trade il fait son travail il va laisser la valeur à 30 et là
+2:17:452 heures, 17 minutes et 45 secondesc'est à dire que oui ce qu'on crée la file d'attente on l'a créé au niveau de la méthode populaire c'est-à-dire je ne laisse pas les plusieurs tours accéder
+2:17:542 heures, 17 minutes et 54 secondesen même temps à ce code mais le problème ici c'est que vous allez vous créer un étranglement c'est-à-dire l'étranglement ça veut dire
+2:18:032 heures, 18 minutes et 3 secondesque finalement en fait vous il faut que entrer attend jusqu'à ce que le premier termine pour passer or s'il attend jusqu'à ce qu'il
+2:18:122 heures, 18 minutes et 12 secondestermine parfaitement c'est que vous n'exploitez pas le parallélisme c'est-à-dire c'est comme si vous passez vers le mode séquentiel il y a un truc qui fait son travail une fois qu'il
+2:18:212 heures, 18 minutes et 21 secondestermine on passe au suivant donc après on peut se poser la question à quoi sert les trades
+2:18:282 heures, 18 minutes et 28 secondesdonc ce qui fait que généralement le plus le plus le plus intéressant c'est de dire je laisse
+2:18:372 heures, 18 minutes et 37 secondesje laisse ma méthode de vote c'est à dire que tous les tous les le vont rentrer parce que ici il y a pas de problème etc
+2:18:452 heures, 18 minutes et 45 secondesmais par contre quand j'arrive à la zone critique et la zone critique c'est ça c'est l'incrémentation et c'est l'accès à la
+2:18:532 heures, 18 minutes et 53 secondescollection put à la rigueur le compte le principal cas parce que chaque trade a créé son propre
+2:19:012 heures, 19 minutes et 1 secondeobjet parce que l'objet compte c'est pas le même chaque objet ici donc cette partie là n'est pas donc ce qui fait ici
+2:19:092 heures, 19 minutes et 9 secondesje serai obligé si je veux être vraiment je fais les choses à l'optimisme
+2:19:152 heures, 19 minutes et 15 secondesj'optimise qu'est-ce que je vais faire alors
+2:19:302 heures, 19 minutes et 30 secondesil y a quelqu'un si je veux être un peu les je vais faire les sauces d'une manière un peu plus
+2:19:382 heures, 19 minutes et 38 secondesprécise donc je vais utiliser ici 5ans 10
+2:19:522 heures, 19 minutes et 52 secondesje fais ça mais sauf que ici maintenant de la variable je dois la déclarer à l'extérieur comme j'ai fait au départ
+2:20:002 heures et 20 minutesje la déclare au départ et j'ai fait ça je fais =
+2:20:102 heures, 20 minutes et 10 secondesalors c'est instruction là est-ce que j'ai besoin de la synchroniser non pourquoi parce que ici normalement si je suis bien montré que c'est que chaque
+2:20:182 heures, 20 minutes et 18 secondeschaque tour va créer son propre compte chaque truc va créer un objet compte et après il va l'ajouter donc c'est ici
+2:20:252 heures, 20 minutes et 25 secondesdonc il s'agit pas du même cette account à hélice il s'agit pas de même objet mais par contre ici on va accéder à la
+2:20:332 heures, 20 minutes et 33 secondesméthode pout de cette collection d'un attribut de la classe bon la même chose ici donc je vais faire encore
+2:20:412 heures, 20 minutes et 41 secondesje vais encore faire ici 59 de 10 et je fais ça
+2:20:482 heures, 20 minutes et 48 secondesalors ça c'est vraiment quand on va on fait on fait on fait ça c'est que là vous êtes vraiment très précis c'est à
+2:20:552 heures, 20 minutes et 55 secondesdire il y a pas de problème il peut arriver là ils attendent là c'est une simple instruction c'est très rapide dès que je termine je laisse
+2:21:032 heures, 21 minutes et 3 secondesles autres passer donc tout le monde peut travailler en parallèle là il y a pas de problème tous les trucs peut faire exécuter cette instruction en même
+2:21:102 heures, 21 minutes et 10 secondestemps parce que chacun utilise son propre compte mais quand ils arrivent là encore le premier qui va arriver va verrouiller l'objet jusqu'à ce qu'il
+2:21:182 heures, 21 minutes et 18 secondespuisse terminer et après il passe alors un problème dans le coude alors potenti la même chose parce que
+2:21:252 heures, 21 minutes et 25 secondespour ça veut dire que tous les traits vont accéder à la même collection ici
+2:21:452 heures, 21 minutes et 45 secondeson est bien d'accord il faut savoir donc quelle position tu
+2:21:532 heures, 21 minutes et 53 secondesvas l'insérer on revient à la même chose il y a les deux qui veulent par exemple moi j'insère l'objet
+2:22:012 heures, 22 minutes et 1 secondej'insère le si tu veux c'est comme si tu as et si tu as tu as
+2:22:112 heures, 22 minutes et 11 secondesde en fait qu'est-ce que tu as en fait tu as tu as de toilettes chacun a une clé
+2:22:212 heures, 22 minutes et 21 secondesalors eux ils veulent insérer à une position et pour insérer dans la position on a toujours besoin de c'est à
+2:22:292 heures, 22 minutes et 29 secondesdire dans la méthode poutia il faut savoir dans quelle position il faut lire la taille il faut lire la taille et pour
+2:22:372 heures, 22 minutes et 37 secondescomme ça tu choisis la position suivante mais c'est ça le problème c'est que si la méthode poutre est le même si vous regardez la méthode Putte de la
+2:22:442 heures, 22 minutes et 44 secondescollection map s'il n'est pas synchronisé la méthode ça c'est map
+2:22:532 heures, 22 minutes et 53 secondestoutes les méthodes regardez est-ce qu'ils sont synchronisés non si les méthodes sont déclarées
+2:23:022 heures, 23 minutes et 2 secondesil y a pas de problème c'est à dire que le premier qui va accéder à put de même objet l'autre va attendre jusqu'à ce
+2:23:102 heures, 23 minutes et 10 secondesqu'il termine après des moments que les méthodes sont ne sont pas synchrones la seule collection d'ailleurs qui a les méthodes c'est la collection Victor
+2:23:182 heures, 23 minutes et 18 secondesc'est une ancienne collection qui était utilisé dans les applications swing les anciens interfaces c'est toutes ces méthodes étaient
+2:23:272 heures, 23 minutes et 27 secondessynchronisées
+2:23:452 heures, 23 minutes et 45 secondesl'implémentation je sais pas si tu peux regarder un peu quand tu regardes dans l'implémentation poutre quelque part tu
+2:23:532 heures, 23 minutes et 53 secondestrouveras c'est ça c'est à dire ajouter c'est comme si tu ajoutes dans un tableau ajoutez dans un tableau ça veut dire quoi il faut savoir dans quelle position
+2:24:002 heures et 24 minutestu vas ajouter alors
+2:24:092 heures, 24 minutes et 9 secondesautomatiquement la position c'est comme si tu n'as pas compris ce que je disais tout à l'heure c'est que
+2:24:162 heures, 24 minutes et 16 secondestu as tu as deux de toilettes qui veulent accéder à la même variable
+2:24:242 heures, 24 minutes et 24 secondeset on veut la modifier c'est quoi cette variable là
+2:24:312 heures, 24 minutes et 31 secondestu modifies le nombre 16 parce que ça c'est une variable c'est-à-dire en fait dans les collections tu trouveras
+2:24:392 heures, 24 minutes et 39 secondestoujours dans la dans un objet une collection tu trouveras une variable qui s'appelle size ils contiennent toujours le nombre
+2:24:462 heures, 24 minutes et 46 secondesd'objets qui sont actuellement dans la collection moi quand je veux insérer la première des choses que je vais lire je vais lire ça je trouve ça compte et après je vais
+2:24:552 heures, 24 minutes et 55 secondesinsérer il y a un autre trade qui au moment où je vais insérer il y a un autre truc qui accède le c'est-à-dire la
+2:25:032 heures, 25 minutes et 3 secondesvariable il va trouver 50 donc finalement moi j'ai ajouté ma variable dans une position c'est-à-dire la position numéro 51 le deuxième trade il
+2:25:122 heures, 25 minutes et 12 secondesa trouvé 50 il va ajouter la variable dans la position numéro 51 et là j'écrase j'écrase la valeur donc c'est à dire que au lieu d'ajouter de valeur tu
+2:25:212 heures, 25 minutes et 21 secondesvas ajouter une seule si le même principe si vous voulez
+2:25:282 heures, 25 minutes et 28 secondesalors ce qui fait que en fait ça c'est un une partie ligne du parti les plus critique généralement dans la
+2:25:372 heures, 25 minutes et 37 secondesprogrammation multitude Fred c'est de cerner ce problème parce qu'effectivement il y a beaucoup d'applications
+2:25:442 heures, 25 minutes et 44 secondesvous savez que quand vous tombez dans des applications dès que vous utilisez les toilettes c'est des choses qui peuvent arriver
+2:25:512 heures, 25 minutes et 51 secondesc'est d'ailleurs pour cela que la maj par exemple quand vous travaillez avec Spring avec Tomcat avec vous vous
+2:25:592 heures, 25 minutes et 59 secondestouchez pas les trades mais c'est en fait c'est le conteneur qui gère le multitré déni tout ça c'est le framework qui gère ce mécanisme et parce que c'est
+2:26:082 heures, 26 minutes et 8 secondesun mécanisme vraiment qu'il faut maîtriser mais autrement il faut parfois ce qui arrive c'est que quand vous utilisez le
+2:26:152 heures, 26 minutes et 15 secondesmultitrédine vous allez voir que il y a parfois des applications parfois ça marche parfois ça marche
+2:26:232 heures, 26 minutes et 23 secondesça vous arrive c'est à dire volant si votre application vous dites ah ça marche ça marchait pas de problème mais tu la relance une deuxième fois ça
+2:26:312 heures, 26 minutes et 31 secondesmarche pas et après tu vas te poser la question ça qu'est-ce qui se passe parce qu'effectivement dans une application multitude parfois il y a un risque il se
+2:26:412 heures, 26 minutes et 41 secondesrisque là il est petit c'est-à-dire vous avez une faible probabilité que le problème arrive mais
+2:26:482 heures, 26 minutes et 48 secondesquand vous avez une votre appel votre ordinateur il est chargé il y a beaucoup de frais dans la file d'attente mais ce
+2:26:562 heures, 26 minutes et 56 secondesproblème peut arriver mais bref donc ici on a corrigé le problème on synchronisant soit des ondes
+2:27:042 heures, 27 minutes et 4 secondescritiques comme ça ou bien vous synchroniser quand vous dites ça je vais pas faire ça mais c'est pas grave je vais utiliser un seul sans colonise et
+2:27:122 heures, 27 minutes et 12 secondesje peux synchroniser c'est-à-dire que ces trois instructions comme ça vont il y a pas de problème même si c'est pas nécessaire de le faire
+2:27:202 heures, 27 minutes et 20 secondespour cette instruction là vous pouvez le laisser mais quand je disais donc idéalement moi je ferai ça
+2:27:312 heures, 27 minutes et 31 secondesmais par contre si le c'est-à-dire c'est le si tu veux parfois c'est pour être tranquille dans
+2:27:392 heures, 27 minutes et 39 secondesla majorité des cas parce que c'est très difficile de regarder le code et de commencer à détecter ce qu'on appelle les zones critiques c'est très difficile
+2:27:482 heures, 27 minutes et 48 secondesc'est-à-dire il faut vraiment être dans le bain et sinon tout simplement vous
+2:27:542 heures, 27 minutes et 54 secondesdites bon ici donc j'ajoute plutôt le mot clé synchronise je synchronise la méthode et là je suis tranquille je dis
+2:28:032 heures, 28 minutes et 3 secondesque quand les toiles arrive là attention là on va mettre de l'ordre c'est une file d'attente
+2:28:162 heures, 28 minutes et 16 secondesen fait je donne toujours alors ici donc vous avez plus de chance mais c'est pas plus de chance c'est la probabilité que vous tombez dans ce problème égal à zéro
+2:28:242 heures, 28 minutes et 24 secondesc'est à dire vous aurez toujours à la fin sans compte qui sont créés et le
+2:28:302 heures, 28 minutes et 30 secondesdernier Leidy du dernier Idy c'est son
+2:28:392 heures, 28 minutes et 39 secondesplusieurs serpents non c'est l'application qui fâche il est
+2:28:472 heures, 28 minutes et 47 secondesdéployé sur plusieurs serveurs
+2:28:592 heures, 28 minutes et 59 secondeson doit synchroniser faire la synchronisation au niveau de
+2:29:062 heures, 29 minutes et 6 secondestoute façon on a une base de données parce que quand on utilise auto-increment n'est-ce pas
+2:29:142 heures, 29 minutes et 14 secondesc'est-à-dire que le la génération se fait au niveau de la base de données on est d'accord donc si le SGBD qui fait ça
+2:29:242 heures, 29 minutes et 24 secondeson est d'accord et si tu regardes des gens qui ont développé le SGBD donc la séquence ça
+2:29:322 heures, 29 minutes et 32 secondesils font des synchroniser c'est-à-dire ce problème il est réglé au
+2:29:402 heures, 29 minutes et 40 secondesniveau de la base de données le temps il déco donc mais par contre si tu fais un une implémentation
+2:29:472 heures, 29 minutes et 47 secondespersonnalisée tu veux faire des choses tu veux créer ta séquence toi-même c'est toi qui génère la valeur automatique de
+2:29:552 heures, 29 minutes et 55 secondesd'une façon que tu veux donc il faut faire attention quand tu génères la séquence automatiquement il faut il faut penser à la synchronisation parce que
+2:30:042 heures, 30 minutes et 4 secondessinon tu auras des erreurs très très grave imagine que tu fais des transactions bancaires et quand tu fais
+2:30:122 heures, 30 minutes et 12 secondesdes transactions bancaires en te donne le ID de la transaction ici le c'est la séquence n'est pas synchronisée bah tu
+2:30:202 heures, 30 minutes et 20 secondesauras tu vas générer deux transactions avec le même ID et si tu as d'autres transactions avec le même ID c'est c'est très très grave
+2:30:302 heures, 30 minutes et 30 secondesdonc c'est pour cela que les sgvd le fond mais si jamais il y en a ceux qui veulent le faire au niveau de l'application il faut il faut quand même
+2:30:382 heures, 30 minutes et 38 secondespenser à ça voilà alors donc ça c'est en fait
+2:30:462 heures, 30 minutes et 46 secondesle sangloton tout ça nous avons dit que le 5 quand vous avez un singleton ça veut dire vous avez un objet unique et quand un objet une équipe partagé par
+2:30:542 heures, 30 minutes et 54 secondesplusieurs instances donc quand ils accédaient à une méthode à une opération bien au même objet il va tout simplement il
+2:31:042 heures, 31 minutes et 4 secondesfaut penser à la synchronisation alors où est-ce qu'on va mettre la synchronisation soit au niveau des ondes critiques ou bien on synchronise la méthode mais il faut savoir à quel
+2:31:122 heures, 31 minutes et 12 secondesniveau vous allez synchroniser si par exemple vous dites que le problème se trouve là je le synchronise mais par contre si vous dites moi je veux être
+2:31:212 heures, 31 minutes et 21 secondestranquille je vais synchroniser carrément le populaire par exemple et là dans ce cas là vous perdez du temps pourquoi parce que si vous calculez le
+2:31:282 heures, 31 minutes et 28 secondestemps d'exécution vous allez le multiplier par à peu près 10 et laisse la parce que ici vous créez une c'est à
+2:31:372 heures, 31 minutes et 37 secondesdire là vous profitez pas du parallélisme donc je laisse les traits de rentrer travailler en parallèle mais quand j'arrive à la partie qui risque de
+2:31:452 heures, 31 minutes et 45 secondesposer problème c'est là je crée et quand je crée un colonel je passe à la partie séquentielle c'est-à-dire les
+2:31:522 heures, 31 minutes et 52 secondestraits doivent attendre jusqu'à ce que intermine pour qu'il puisse passer à autre chose
+2:32:032 heures, 32 minutes et 3 secondessinon on risque d'avoir deux instances non en fait oui alors dans le dans ici
+2:32:132 heures, 32 minutes et 13 secondessi vous faites ça si vous faites ça vous fait pas de risque c'est parce que l'instant c'est l'écrit au chargement de la classe en mémoire on est d'accord
+2:32:252 heures, 32 minutes et 25 secondesmais si vous faites ça oui tout à fait si vous faites cette solution là si vous faites cette solution il a vous
+2:32:342 heures, 32 minutes et 34 secondesavez ça il faut ajouter 5 une très bonne question
+2:32:412 heures, 32 minutes et 41 secondesil faut ajouter simplement ça veut dire quoi c'est à dire quand vous avez plusieurs toilettes qui accèdent instance ils vont rentrer c'est à dire que si vous faites pas
+2:32:502 heures, 32 minutes et 50 secondessynchronise il va tout simplement quand vous avez d'autres trucs qui accède le premier va trouver nul
+2:32:592 heures, 32 minutes et 59 secondesil va créer l'instant new bah le deuxième est de rentrer le trouve nul alors que le premier n'a pas encore terminé il trouve nul c'est-à-dire que
+2:33:082 heures, 33 minutes et 8 secondesfinalement au lieu d'exécuter ce cours là une seule fois finalement il va s'exécuter le foie bien vu donc ça c'est un c'est un bon
+2:33:162 heures, 33 minutes et 16 secondesendroit les méthodes instant généralement c'est des méthodes tout à fait
+2:33:292 heures, 33 minutes et 29 secondesalors pour éviter que voilà que ça soit fait
+2:33:382 heures, 33 minutes et 38 secondesparfait alors ça c'est le on a fait le tour donc c'est les deux patins on a rappelé quand même des choses intéressantes
+2:33:522 heures, 33 minutes et 52 secondesbon après il y a le pattern donc quasiment aujourd'hui on a on a laissé un peu de temps pour la partie donc les pâtes créations notamment Builder le
+2:34:012 heures, 34 minutes et 1 secondepaternington alors pour le pattern prototype c'est un pattern très simple le paternel
+2:34:092 heures, 34 minutes et 9 secondesprototype c'est pour pour cloner
+2:34:122 heures, 34 minutes et 12 secondes[Musique]
+2:34:232 heures, 34 minutes et 23 secondesnon alors c'est à dire si vous utilisez si vous utilisez si vous vous faites vous faites cette
+2:34:322 heures, 34 minutes et 32 secondessolution là statique machin d'accord vous n'avez pas besoin de synchroniser c'est pas obligatoire ok
+2:34:402 heures, 34 minutes et 40 secondesoui mais si vous mettez 59 c'est pas faux de toute façon
+2:34:482 heures, 34 minutes et 48 secondesc'est à dire si vous mettez 5 grandes mais par contre si tu les sites solutions là ou les utiliser le bloc statique là il
+2:34:572 heures, 34 minutes et 57 secondesfaut obligatoirement il faut utiliser 59 donc il faut l'utiliser parce qu'on n'a pas utilisé
+2:35:042 heures, 35 minutes et 4 secondesvoilà exactement si on n'a pas utilisé le bloc statique c'est-à-dire en initialise la variable
+2:35:112 heures, 35 minutes et 11 secondesl'objet ici il faut que ça soit synchronise mais généralement dans les patterns singleton la méthode guette un
+2:35:192 heures, 35 minutes et 19 secondessens il est toujours synchronise parce que de toute façon c'est c'est la solution la plus évidente
+2:35:252 heures, 35 minutes et 25 secondesdonc si j'ai bien compris la règle du démarrage au début ça
+2:35:322 heures, 35 minutes et 32 secondesconcerne juste les les méthodes ici on a pas synchronisé le bloc
+2:35:412 heures, 35 minutes et 41 secondesstatique ici alors pourquoi tout simplement parce que de toute façon une classe ne peut pas être chargé de voix le classe l'odeur généralement la classe
+2:35:492 heures, 35 minutes et 49 secondesest chargée une seule une seule fois mais par contre ici donc j'utilise là j'utilise get
+2:35:572 heures, 35 minutes et 57 secondesinstance essayer c'est le même to raide parce que ça c'est le trait de
+2:36:052 heures, 36 minutes et 5 secondesalors ça c'est
+2:36:082 heures, 36 minutes et 8 secondes[Musique]
+2:36:092 heures, 36 minutes et 9 secondesgetnam ça c'est le truc mais si vous mettez par exemple il est instinct dans plusieurs toilettes
+2:36:172 heures, 36 minutes et 17 secondesdifférents et là ça peut poser problème effectivement
+2:36:342 heures, 36 minutes et 34 secondesplusieurs serveurs c'est un ordinateur c'est essayer on oublie c'est à dire que la classe va être chargée plusieurs fois dans plusieurs dans plusieurs instances
+2:36:422 heures, 36 minutes et 42 secondesdans plusieurs machines
+2:36:532 heures, 36 minutes et 53 secondespour plusieurs instants ça n'a aucun sens ça n'a pas c'est-à-dire quand tu utilises un glotton c'est à dire si tu répliques ton application en plusieurs
+2:37:022 heures, 37 minutes et 2 secondesinstances c'est-à-dire chaque instant à son propre singleton une connexion sur chaque instant c'est la son propre objet connexion pour
+2:37:092 heures, 37 minutes et 9 secondescommuniquer avec la base de données voilà alors voilà quelque chose de fait
+2:37:192 heures, 37 minutes et 19 secondesalors donc le dernier point pour le pattern pour le patterns
+2:37:352 heures, 37 minutes et 35 secondesà quel niveau doit on doit plus s'inquiéter de ce qu'on appelle ça
+2:37:452 heures, 37 minutes et 45 secondeston propre singleton et voyez donc quand vous utilisez un framework comme spring vous avez les
+2:37:532 heures, 37 minutes et 53 secondesannotations c'est quand vous mettez services ça veut dire que déjà le service il est instancier une seule fois
+2:38:012 heures, 38 minutes et 1 secondeOK et après si tu fais par exemple reste contrôleur il est insensible pour chaque requête etc donc c'est-à-dire finalement
+2:38:092 heures, 38 minutes et 9 secondess'exprime qui gère tout ça mais par contre si toi tu veux que tu crées un moment donné pour un besoin ou un autre tu vas créer une classe qui est
+2:38:182 heures, 38 minutes et 18 secondesun singleton mais là c'est à toi de d'utiliser le mot clé synchronise il faut l'utiliser dans le bon endroit donc
+2:38:282 heures, 38 minutes et 28 secondesmais ça c'est dans des entretiens d'embauche généralement
+2:38:342 heures, 38 minutes et 34 secondescomme si une partie qui est généralement il n'y aurait pas beaucoup de monde
+2:38:412 heures, 38 minutes et 41 secondesil peut être vraiment un point là où vous marquez vous point c'est à dire quand on va parler de frais de la synchronisation les viraux des traits
+2:38:502 heures, 38 minutes et 50 secondescomme ça si vous savez très bien que comme si vous avez bien compris ça et vous essayez de l'expliquer donc bon
+2:38:582 heures, 38 minutes et 58 secondesgénéralement on a une idée que vous vous avez déjà un peu les choses au clair donc souvent ça fait ça fait vraiment de
+2:39:062 heures, 39 minutes et 6 secondesune bonne appréciation de souvent
+2:39:172 heures, 39 minutes et 17 secondesbon alors je vais terminer en 15 minutes pour le l'autre patin que je vous ai promis parce qu'il va falloir que qu'on
+2:39:252 heures, 39 minutes et 25 secondesavance alors qu'est-ce que j'ai dit alors tout ça c'est vraiment c'est regarder c'est schémas là c'est le
+2:39:372 heures, 39 minutes et 37 secondesj'ai une mauvaise mon stylo a perdu de sa qualité de tablette mais en tout cas au niveau de
+2:39:462 heures, 39 minutes et 46 secondesla vidéo c'est je pense qu'il va expliquer alors
+2:40:022 heures, 40 minutes et 2 secondesmais là le problème c'est encore là parce que quand vous utilisez mon adresse ça veut dire que vous exploitez qu'un seul CPU
+2:40:102 heures, 40 minutes et 10 secondeset quand vous exploitez à ceci puis ça veut dire que finalement vous ne profitez pas de des performances de la machine bon c'est là où les langages
+2:40:172 heures, 40 minutes et 17 secondescomme Java donne c'est pour cela il y a beaucoup de monde qui utilisent Java dans les systèmes de haute performance parce que vous avez vous avez un peu le
+2:40:262 heures, 40 minutes et 26 secondesmécanisme alors en tout cas donc là on a parlé de pattern
+2:40:362 heures, 40 minutes et 36 secondesprototype c'est un patin qui est très simple c'est tout simplement c'est le patère prototype c'est pour cloner
+2:40:452 heures, 40 minutes et 45 secondesclinique un objet alors ça veut dire quoi créer un objet c'est créer une
+2:40:512 heures, 40 minutes et 51 secondescopie d'un objet alors quel objet
+2:41:032 heures, 41 minutes et 3 secondesmais Claudie c'est tout simplement créer une instance identique c'est à dire créer un angle vous prenez
+2:41:102 heures, 41 minutes et 10 secondesun objet il est dans la mémoire d'accord il contient des attributs et après vous voulez créer un autre objet qui a les mêmes valeurs des
+2:41:192 heures, 41 minutes et 19 secondesattributs alors ça c'est difficile cloné c'est copié
+2:41:272 heures, 41 minutes et 27 secondesc'est une paupière c'est un peu comme une copie dans la base mais dans
+2:41:352 heures, 41 minutes et 35 secondesl'orienté objet ça se passe au niveau de la mémoire alors je vais vous donner un exemple
+2:41:412 heures, 41 minutes et 41 secondes[Musique]
+2:41:472 heures, 41 minutes et 47 secondesdonc vous le laissez ça c'est autre chose c'est à dire mais le terme cloné je n'ai pas besoin de chercher plusieurs
+2:41:552 heures, 41 minutes et 55 secondesexemples pour vous l'expliquer c'est c'est prendre un instant je vous donne un exemple par exemple dans un logiciel
+2:42:032 heures, 42 minutes et 3 secondesde dessin vous prenez un moment donné un rectangle vous le dessinez vous vous faites les couleurs et après faites copier coller
+2:42:112 heures, 42 minutes et 11 secondesà la confite copier-coller copier-coller tiens je prends ça
+2:42:192 heures, 42 minutes et 19 secondesje suis dans un logiciel de dessin à un moment donné vous vous dessinez vous dessinez quelque chose
+2:42:272 heures, 42 minutes et 27 secondesalors vous dessinez un rectangle vous faites ce que vous voulez vous lui attribuer les attributs les couleurs etc
+2:42:352 heures, 42 minutes et 35 secondesvous mettez votre texte et cetera et cetera mais ça c'est quoi ça c'est un objet
+2:42:412 heures, 42 minutes et 41 secondesdans la rame qui a des attributs alors maintenant qu'on fait contrôle C contrôle V
+2:42:492 heures, 42 minutes et 49 secondesqu'est-ce que vous venez de faire vous venez de Clooney ça veut dire quoi que cloner l'objet ça veut dire créer une copie identique
+2:42:582 heures, 42 minutes et 58 secondesça veut dire que dans la RAM maintenant il y a combien de ces objets là j'ai deux instances qui sont identiques qui ont les mêmes les mêmes attributs je
+2:43:062 heures, 43 minutes et 6 secondespeux en créer trois ça je vais le cloner une deuxième fois ok alors
+2:43:152 heures, 43 minutes et 15 secondesdes attributs la position qui change
+2:43:262 heures, 43 minutes et 26 secondesnotre cas ici est pas d'identifiant d'accord comme ça
+2:43:342 heures, 43 minutes et 34 secondesc'est aller se trouve dans la même position donc là c'est des clones mais quand on clown oncle on peut changer des attributs
+2:43:422 heures, 43 minutes et 42 secondesc'est-à-dire je clown et après je change les dentifions mais pourquoi on clown pourquoi pourquoi
+2:43:562 heures, 43 minutes et 56 secondesc'est pas les mêmes adresses mémoires c'est dans la mémoire c'est deux objets différents
+2:44:062 heures, 44 minutes et 6 secondes[Rires]
+2:44:132 heures, 44 minutes et 13 secondespour créer de une copie d'un objet alors je reviens à l'application ici je vais
+2:44:212 heures, 44 minutes et 21 secondescréer un test test
+2:44:292 heures, 44 minutes et 29 secondesnon il sait pas de d'héritage de façon c'est l'instant c'est il faut passer l'instanciation supposons dans la méthode test parce qu'en fait l'héritage
+2:44:382 heures, 44 minutes et 38 secondesl'héritage ça s'y peut comment réutiliser l'objet c'est pas instancier comment exploiter un objet soit par instanciation soit pas héritage mais
+2:44:462 heures, 44 minutes et 46 secondesc'est pas la question que j'ai posée la question comment créer supposons que j'ai un Bank à compte
+2:44:542 heures, 44 minutes et 54 secondesà Quentin par exemple
+2:45:062 heures, 45 minutes et 6 secondesregardez bien et après j'utilise à quand un point 7 id
+2:45:222 heures, 45 minutes et 22 secondes.7.6 mad account 2.7 type
+2:45:322 heures, 45 minutes et 32 secondesje mets Céline à Cannes
+2:45:452 heures, 45 minutes et 45 secondesune instance maintenant supposons je voudrais créer à 42
+2:45:512 heures, 45 minutes et 51 secondesbac à 42 et je voudrais que à 42 soit un clown un clone
+2:45:592 heures, 45 minutes et 59 secondesbon la technique classique c'est quoi c'est de mettre encore vous faites ça vous
+2:46:062 heures, 46 minutes et 6 secondesallez couper tout ça vous faites à 40 à quoi est égal à
+2:46:392 heures, 46 minutes et 39 secondeset c'est quoi ça c'est mais regardez bien
+2:46:452 heures, 46 minutes et 45 secondessi vous affichez à à 42 si deux objets ces deux instances qui sont identiques
+2:46:572 heures, 46 minutes et 57 secondesalors si deux objets qui sont identiques il est même ici ça doit être j'ai pas
+2:47:072 heures, 47 minutes et 7 secondesfait le ID c'est ça
+2:47:242 heures, 47 minutes et 24 secondes[Musique]
+2:47:362 heures, 47 minutes et 36 secondeset là j'ai dupliqué deux fois donc qu'est-ce que je suis en train de faire là bon ça c'est quelque chose que vous savez j'ai créé un objet à un moment
+2:47:442 heures, 47 minutes et 44 secondesdonné il a des attributs pour créer une copie je suis obligé d'instantier et après j'utilise get set get 7 comme les
+2:47:532 heures, 47 minutes et 53 secondesDTO je transfère les données d'un objet vers un autre objet c'est que je suis en
+2:48:002 heures et 48 minutestrain de de ici donc ça c'est à 42 on peut dire c'est un clown n'est-ce pas mais sauf que le problème ici donc je suis en train de dupliquer de cloner
+2:48:092 heures, 48 minutes et 9 secondesl'objet mais en utilisant new l'instanciation et les Gets 7 et ça ça prend du temps c'est à dire en
+2:48:172 heures, 48 minutes et 17 secondesterme de mémoire en termes de d'exécution l'instanciation les guettes 7 get 7
+2:48:232 heures, 48 minutes et 23 secondesgénéralement ça prend du temps ok alors que quand vous faites copier-coller comme tout à l'heure copier-coller c'est à dire le logiciel
+2:48:322 heures, 48 minutes et 32 secondesde dessin qui fait copier-coller peut faire ça copier coller ça veut dire quoi vous pouvez le faire de cette manière là que je viens de vous montrer c'est à dire qu'on fait coller ça veut dire quoi
+2:48:412 heures, 48 minutes et 41 secondesvous faites new rectangle et après vous utilisez get cette get 7 et comme ça vous prenez les mêmes attributs de du
+2:48:482 heures, 48 minutes et 48 secondespremier dessin il voulait donner au même dessin donc ça c'est la première mais ça c'est la duplication par un station
+2:48:572 heures, 48 minutes et 57 secondesmais si vous voulez faire les choses de manière très rapide si vous allez vous voulez cloner au niveau de la mémoire
+2:49:042 heures, 49 minutes et 4 secondesc'est-à-dire je demande à la JVM d'accéder à la mémoire de dupliquer carrément au niveau de la RAM les objets
+2:49:112 heures, 49 minutes et 11 secondessont passés par l'association sans mettre un niveau sans passer par alors là on utilise le pattern prototype
+2:49:182 heures, 49 minutes et 18 secondesprototype de prototype c'est un pattern qui consiste à définir une façon pour cloner les objets
+2:49:282 heures, 49 minutes et 28 secondesalors c'est un pattern qui est très simple à utiliser alors on peut se demander dans Java si vous voulez créer cloner un objet par exemple un
+2:49:372 heures, 49 minutes et 37 secondesil suffit d'implémenter une interface qui s'appelle clonible
+2:49:462 heures, 49 minutes et 46 secondesalors clonible c'est-à-dire c'est assez un objet qu'on peut cloner qu'on peut cloner et quand vous implémentez que
+2:49:532 heures, 49 minutes et 53 secondesl'on aime il faut redéfinir la méthode qui s'appelle clone alors maintenant si vous mettez ici un pli masculine
+2:50:032 heures, 50 minutes et 3 secondesqu'est-ce qui va se passer alors si je reviens à mon application ici alors maintenant je vais faire la même
+2:50:112 heures, 50 minutes et 11 secondeschose je vais créer banque à 43 utiliser bang à 403
+2:50:202 heures, 50 minutes et 20 secondesalors pour ne pas faire ce travail là pour créer une copie je vais utiliser ces banques account 1
+2:50:272 heures, 50 minutes et 27 secondesBank à 401
+2:50:422 heures, 50 minutes et 42 secondespoint clown alors sauf que ici pour accéder à la méthode clone alors faites la méthode clan c'est une méthode qu'on
+2:50:492 heures, 50 minutes et 49 secondesest de la classe Object mais c'est une méthode qui est protectée et des moments qu'il est protecté donc
+2:50:562 heures, 50 minutes et 56 secondesje ne peux pas y accéder si je suis pas dans le même paquet ou bien si je suis pas dans une classe dérivée alors c'est pour cela que si vous voulez accéder à
+2:51:062 heures, 51 minutes et 6 secondescette méthode clone il suffit de la redéfinir comment donc je reviens vers la classe banque à 40 ici donc vous implémentez l'interface
+2:51:152 heures, 51 minutes et 15 secondeschronique et vous allez redéfinir la méthode une méthode qui s'appelle clone
+2:51:222 heures, 51 minutes et 22 secondeset voyez donc il est protecteur alors la méthode clones il s'écrit toujours comme ça clone il retourne un objet de type objects alors moi
+2:51:312 heures, 51 minutes et 31 secondesmaintenant je peux la redéfinir donc je peux lui dire pour moi il est public il va pas me retourner un objet de type objectif mais il va me retourner à un
+2:51:392 heures, 51 minutes et 39 secondesobjet de type bunk à quand je sais l'objet et c'est une méthode qui devrait toujours lever l'exception que notre
+2:51:472 heures, 51 minutes et 47 secondessupportable exception parce que ça c'est une exception qui est générée quand est-ce que c'est une exception qui est générée si on implémente pas l'interface
+2:51:552 heures, 51 minutes et 55 secondesclonible donc si votre classe d'implémente pas l'interface colonibles on peut pas cloner alors maintenant ici qu'est-ce qu'on fait pour cloner
+2:52:032 heures, 52 minutes et 3 secondesmaintenant dans la classe objects vous avez une méthode qui s'appelle clown c'est elle qui clone l'objet c'est elle qui va vers la mémoire il prend l'objet
+2:52:122 heures, 52 minutes et 12 secondesde la RAM il va en créer une copie alors sauf que la méthode clones il retourne un objet de type Object moi je vais faire un casque vert 20 à 40 je vais lui
+2:52:212 heures, 52 minutes et 21 secondesdire super point clown je demande j'utilise la méthode clone de la classe objects pour cloner
+2:52:282 heures, 52 minutes et 28 secondeset je fais ça et vous allez voir que la peut-être c'est quelque chose que vous connaissez pas maintenant je veux créer une copie je suis pas obligé de passer
+2:52:372 heures, 52 minutes et 37 secondespar ça à chaque fois que je vais créer une copie d'un compte je fais tout simplement point clown il suffit de faire 4 parce que
+2:52:502 heures, 52 minutes et 50 secondesj'affiche l'objet à 40 3
+2:52:592 heures, 52 minutes et 59 secondesvous allez voir que c'est une copie identique alors ça c'est parfait ça c'est comme 3 si la même chose alors
+2:53:072 heures, 53 minutes et 7 secondesbalance pourquoi ces 0 balance parce que je l'ai pas défini c'est ça
+2:53:202 heures, 53 minutes et 20 secondeset là pour je suis obligé d'utiliser à 42 points cette balance de account un point gate ballon ça c'est la méthode
+2:53:282 heures, 53 minutes et 28 secondesclassique sans cloner sans passer par le clown et voyez c'est la plus rapide c'est celle-là je clown j'ai un objet qui est
+2:53:362 heures, 53 minutes et 36 secondesdéjà créé ben je crée une copie directement et généralement dans les logiciels de dessin confite copier-coller il fait le clonage parce
+2:53:442 heures, 53 minutes et 44 secondesque c'est plus rapide il clown c'est-à-dire il prend un objet le clown il va en créer 2ème alors maintenant il faut qu'on vérifie ce qu'il s'agit bien
+2:53:512 heures, 53 minutes et 51 secondesde de des instances différentes alors voyez ici ça c'est acanta
+2:54:112 heures, 54 minutes et 11 secondeset ça c'est assez C3
+2:54:232 heures, 54 minutes et 23 secondesalors maintenant si on regarde pour ça pour être sûr qu'il s'agit de de trois instances différentes maintenant je peux
+2:54:302 heures, 54 minutes et 30 secondesmodifier à CC1 parce que à CC3 normalement c'est un clown à un clone de C1 donc si je fais
+2:54:402 heures, 54 minutes et 40 secondescomment la référence l'objet donc il faudrait
+2:54:472 heures, 54 minutes et 47 secondespasser par la méthode de string il faut pas redéfinir la méthode 5 on peut le faire mais ici le plus simple c'est de
+2:54:542 heures, 54 minutes et 54 secondesc'est-à-dire votre collègue qu'est-ce qu'il dit bon allez à quand on va supprimer la supprimer la méthode de string ici
+2:55:062 heures, 55 minutes et 6 secondesmais déjà bon la méthode 5
+2:55:212 heures, 55 minutes et 21 secondesvous savez que la méthode si vous l'avez et vous la définissez pas parce que ça c'est le moyen le plus rapide j'ai plus le temps si j'exécute je vois les
+2:55:292 heures, 55 minutes et 29 secondesadresses mémoires des objets regardez alors ça c'est l'adresse mémoire du premier objet ça c'est l'adresse mémoire
+2:55:362 heures, 55 minutes et 36 secondesdu deuxième objet et ça c'est l'adresse mémoire du troisième objet donc on voit bien que il s'agit pas de même objet alors c'est différent si vous mettez ça
+2:55:452 heures, 55 minutes et 45 secondesparce que parfois si vous mettez banque à 40
+2:55:542 heures, 55 minutes et 54 secondespar exemple égal à 41
+2:56:012 heures, 56 minutes et 1 secondealors si vous mettez 20 à 44 = 41 ben là vous à 44 c'est
+2:56:092 heures, 56 minutes et 9 secondesdevrait avoir la même adresse mémoire à 44 et à 40 4 ici
+2:56:172 heures, 56 minutes et 17 secondesc'est à dire que à 44 ce n'est pas un clown il s'agit de même objet voyant ça c'est l'adresse mémoire et c'est là c'est la même c'est la même chose mais
+2:56:262 heures, 56 minutes et 26 secondespar contre le clown à 43 à 43 donc c'est pas c'est pas la même adresse mémoire
+2:56:382 heures, 56 minutes et 38 secondeset si vous voulez vérifier encore c'est très simple alors si vous modifiez par exemple 1
+2:56:472 heures, 56 minutes et 47 secondesalors account un point 7 je vais changer le sol cette balance
+2:56:532 heures, 56 minutes et 53 secondespar exemple je vais mettre 8 8 8 8 8 alors j'affiche
+2:57:012 heures, 57 minutes et 1 secondeà quand un et j'affiche
+2:57:102 heures, 57 minutes et 10 secondesà 43 pour Valence bah je dois trouver des valeurs différentes c'est à dire là j'ai changé
+2:57:182 heures, 57 minutes et 18 secondesà quand vous voyez si là j'ai changé à 40 à 1000 à comprendre n'a pas changé c'est-à-dire il s'agit bien d'une copie
+2:57:242 heures, 57 minutes et 24 secondesau niveau de la RAM est-ce que c'est clair mais par contre
+2:57:352 heures, 57 minutes et 35 secondessi vous affichez à 44 à 44 c'est le même objet que à 40 à 40 à
+2:57:452 heures, 57 minutes et 45 secondes43 à Quentin donc vous allez avoir 8000 c'est-à-dire
+2:57:522 heures, 57 minutes et 52 secondesces deux variables à 40 ans et à 44 il pointe vers le même objet si vous changez cet objet là ça va changer aussi pour l'autre donc
+2:58:012 heures, 58 minutes et 1 secondemais ça c'est le fait d'utiliser en fait l'interface clonible
+2:58:102 heures, 58 minutes et 10 secondesvous avez utilisé un des indicateur qui s'appelle qui s'appelle prototype
+2:58:182 heures, 58 minutes et 18 secondesalors prototype en fait le patin prototype donc c'est un pattern qui consiste à définir une façon une façon
+2:58:272 heures, 58 minutes et 27 secondespour cloner les objets il se trouve que dans tous les langages de programmation vous avez souvent une opération qui est
+2:58:352 heures, 58 minutes et 35 secondesdonnée par le compilateur qui permet de de vous cloner de de créer une copie d'objet alors dans Java il s'agit tout
+2:58:422 heures, 58 minutes et 42 secondessimplement d'utiliser une méthode qui s'appelle clown que vous avez hérité de la classe Object mais il faut la redéfinir
+2:58:512 heures, 58 minutes et 51 secondesalors ici donc on la redéfini on va juste spécifier le type de qu'on retourne et c'est tout
+2:58:582 heures, 58 minutes et 58 secondeset vous changez la protection au lieu de protecter de vous mettez pas de Bic comme ça vous pouvez l'utiliser
+2:59:052 heures, 59 minutes et 5 secondeset qu'est-ce qui est plus rapide en terme d'exécution est-ce que c'est cloner l'objet de cette façon là ou bien
+2:59:122 heures, 59 minutes et 12 secondesd'utiliser la méthode clone alors le fait d'utiliser la méthode clan c'est plus rapide ça consomme moins de ressources que
+2:59:192 heures, 59 minutes et 19 secondesl'utilisation de l'instanciation
+2:59:232 heures, 59 minutes et 23 secondes[Musique]
+2:59:362 heures, 59 minutes et 36 secondesquelle méthode pour la deuxième méthode vous voulez cloner les objets sauf un
+2:59:462 heures, 59 minutes et 46 secondesoui c'est ça c'est à dire vous voulez pas cloner des attributs particuliers alors
+2:59:582 heures, 59 minutes et 58 secondesje sais pas si c'est possible alors techniquement parlant techniquement
+3:00:073 heures et 7 secondesparlant c'est cloner un objet déjà la structure elle doit être la même donc vous clonez les données mais après si
+3:00:153 heures et 15 secondesvous voulez pas que une valeur par exemple ici bon vous faites quelque chose comme ça vous
+3:00:243 heures et 24 secondescréez l'objet donc vous créez manque à Kant donc généralement c'est ce qu'on fait et
+3:00:343 heures et 34 secondesaprès il va cloner tous les attributs après vous dites la tribu après l'attribut type ici donc je peux le je
+3:00:433 heures et 43 secondespeux l'écraser je peux les initialiser une valeur par défaut par exemple balance = 0
+3:00:493 heures et 49 secondeset là je fais return bang alors même méthode
+3:00:573 heures et 57 secondesil va effacer le solde je suis pas si c'est tout ce que c'est ce que tu veux faire
+3:01:073 heures, 1 minute et 7 secondesc'est ça
+3:01:283 heures, 1 minute et 28 secondes[Rires]
+3:01:333 heures, 1 minute et 33 secondesj'ai une copie mais avant de retourner la copie je vais effacer quelques données que je veux pas cloner
+3:01:433 heures, 1 minute et 43 secondesalors maintenant il faut juste faire attention supposons maintenant un objet composé c'est par exemple vous avez la
+3:01:503 heures, 1 minute et 50 secondesclasse la classe ici vous avez la classe caste
+3:01:563 heures, 1 minute et 56 secondesun client appartient un custom
+3:02:053 heures, 2 minutes et 5 secondesdonc Gaston
+3:02:173 heures, 2 minutes et 17 secondesalors c'est un peu on va regarder parce que là c'est vraiment à la castomer ici à la castorale on va
+3:02:253 heures, 2 minutes et 25 secondescréer 400 est définie par le Heidi par exemple et
+3:02:343 heures, 2 minutes et 34 secondesle nom après donc je vais générer un
+3:02:473 heures, 2 minutes et 47 secondesconstructeur avec paramètres tout simplement et je génère les guitares de
+3:02:563 heures, 2 minutes et 56 secondesparamètres
+3:03:163 heures, 3 minutes et 16 secondesOK alors maintenant en fait la méthode to string je vais l'ajouter quand même parce qu'il
+3:03:243 heures, 3 minutes et 24 secondesva me permettre de lire les données alors je vais regarder un compte
+3:03:363 heures, 3 minutes et 36 secondesla méthode to string pas de cette manière là
+3:03:433 heures, 3 minutes et 43 secondesde toute façon là pour la générer il va mettre castor
+3:04:033 heures, 4 minutes et 3 secondesdonc ici donc un compte appartient à donc je fais je fais ici donc le on va regarder
+3:04:103 heures, 4 minutes et 10 secondescette histoire alors dentiste j'ai créé un client ici je vais définir
+3:04:173 heures, 4 minutes et 17 secondesson castoma à 41.7 customer cette caste pourquoi je n'ai pas cette
+3:04:253 heures, 4 minutes et 25 secondesquestion il faut que je change
+3:04:373 heures, 4 minutes et 37 secondescette question
+3:04:483 heures, 4 minutes et 48 secondeset oui mais si tu veux l'invoque tu n'as qu'à
+3:04:543 heures, 4 minutes et 54 secondesoublier les idées
+3:04:573 heures, 4 minutes et 57 secondes[Musique]
+3:05:053 heures, 5 minutes et 5 secondesalors ça c'est fait ok tout à fait
+3:05:123 heures, 5 minutes et 12 secondesalors je vais utiliser cette cassonade avec le code =
+3:05:203 heures, 5 minutes et 20 secondesID le nom = alors maintenant quand je clown alors
+3:05:293 heures, 5 minutes et 29 secondesbon la deuxième technique ici maintenant pour ça vous savez ça m'intéresse pas à 42 je veux cloner via ça
+3:05:393 heures, 5 minutes et 39 secondesà quand de ne m'intéresse pas également et à 44 ne m'intéresse pas
+3:05:463 heures, 5 minutes et 46 secondesj'ai un compte 3 donc je crée un objet qui a un customer je crée à 43 donc
+3:05:533 heures, 5 minutes et 53 secondesc'est le clone de 41 je vais afficher acanta et account 3
+3:06:013 heures, 6 minutes et 1 secondemoi j'ai pas la peine d'ajouter ça ça sert à rien je vais les afficher
+3:06:133 heures, 6 minutes et 13 secondesalors regardez bien ce qui va se passer il nous faut la méthode de string de
+3:06:213 heures, 6 minutes et 21 secondesCastoral comme ça il va m'afficher ici également le customer je vais l'ajouter
+3:06:313 heures, 6 minutes et 31 secondestout string je vais mettre c'est pas comme ça
+3:06:393 heures, 6 minutes et 39 secondesje génère donc la méthode de string j'exécute
+3:06:473 heures, 6 minutes et 47 secondeson regarde donc ça c'est la même chose ça c'est déjà balance pourquoi c'est pas la même
+3:06:553 heures, 6 minutes et 55 secondeschose parce que j'ai on a effacé le sol c'est ça alors donc la méthode clown on a effacé
+3:07:053 heures, 7 minutes et 5 secondesle sol on veut pas que le sol donc moi je veux que le nez de tout alors Heidi c'est le même ça c'est la
+3:07:153 heures, 7 minutes et 15 secondesmême chose ça c'est la même chose ça c'est la même chose la même chose Casto me regardait castoma chose et le nom
+3:07:223 heures, 7 minutes et 22 secondesc'est la même chose mais attention attention l'objet est-ce qu'il s'agit lui-même d'une copie
+3:07:313 heures, 7 minutes et 31 secondesou bien il fait la référence vers le même Castorama alors on va le vérifier et le seul moyen pour le vérifier c'est
+3:07:383 heures, 7 minutes et 38 secondesd'aller vers je vais utiliser account 1 je vais changer acte
+3:07:463 heures, 7 minutes et 46 secondes1.get castoma et je vais changer le nom point 7 name
+3:07:543 heures, 7 minutes et 54 secondeset je mets quelque chose comme ça OK
+3:08:053 heures, 8 minutes et 5 secondesalors ça veut dire techniquement parlant j'ai changé que le Castorama compte un ça veut dire que à 3
+3:08:123 heures, 8 minutes et 12 secondesil devrait pas changer parce que si il a écrit la copie de c'est il a créé la copie de castomer on
+3:08:203 heures, 8 minutes et 20 secondesdevrait pas changer mais par contre si vous affichez vous allez trouver que il le fait pas
+3:08:283 heures, 8 minutes et 28 secondeset je vais afficher à je vais faire un séparateur ici
+3:08:443 heures, 8 minutes et 44 secondesregardez donc au départ c'est la même c'est les mêmes valeurs mais ici quand j'ai changé je vois ici là je change
+3:08:533 heures, 8 minutes et 53 secondesj'ai changé que acanthe 1 regarde ici Hassan et à 43 également il a changé mais c'est pas normal
+3:09:023 heures, 9 minutes et 2 secondesnormalement si je change le client de 41 ça je vais pas changer celui de c'est à dire que quand j'ai cloné quand j'ai
+3:09:113 heures, 9 minutes et 11 secondescloné le l'objet à compte et la cloné quelque chose comme ça
+3:09:233 heures, 9 minutes et 23 secondesça va être la dernière parce que là j'ai vraiment pris du temps
+3:09:393 heures, 9 minutes et 39 secondesafficher le diaporama alors ce qu'il a fait c'est ça c'est que
+3:09:523 heures, 9 minutes et 52 secondesen fait j'ai le compte alors j'ai créé
+3:10:063 heures, 10 minutes et 6 secondesdonc à 41 qui est à castor
+3:10:163 heures, 10 minutes et 16 secondesavec une référence donc ça c'est les attributs du compte et j'ai castom marqué fait une référence vers un objet Castorama
+3:10:323 heures, 10 minutes et 32 secondesavec son ID et son nom alors quand j'écris le clown quand j'ai
+3:10:403 heures, 10 minutes et 40 secondesfait à Quentin à 43 = 40 1
+3:10:513 heures, 10 minutes et 51 secondesqu'est-ce qu'il a fait donc il m'a donné à 43 c'est une copie c'est à 3
+3:10:593 heures, 10 minutes et 59 secondesil y a pas de problème il m'a dit piqué tous les attributs mais par contre Castorama c'est un objet
+3:11:093 heures, 11 minutes et 9 secondesalors comme c'est un objet par défaut il va pas cloner l'objet mais qu'est-ce qu'il me fait il me fait une référence vers le même
+3:11:163 heures, 11 minutes et 16 secondesCastaner donc c'est à dire que ici il n'a pas cloné le castor Castorama n'est pas cloné il a cloné le compte mais il n'a
+3:11:253 heures, 11 minutes et 25 secondespas que ce qui explique pourquoi j'ai changé quand j'ai changé le nom
+3:11:323 heures, 11 minutes et 32 secondespour ce pour ce de ce compte il a changé automatiquement parce que les deux comptes pointent vers le même cassomer
+3:11:393 heures, 11 minutes et 39 secondesalors maintenant supposons moi je veux qu'il clown également kastomore qu'est-ce que je dois faire on doit implémenter l'interface
+3:11:503 heures, 11 minutes et 50 secondesqu'il faut faire la première c'est que d'abord il faut que la classe costume soit clonible
+3:12:013 heures, 12 minutes et 1 secondeça c'est la première redéfinir la méthode clone comme on a fait tout à l'heure donc ici vous mettez customer
+3:12:103 heures, 12 minutes et 10 secondeset là vous mettez un casque vert techniquement parlant mais est-ce que
+3:12:173 heures, 12 minutes et 17 secondesc'est suffisant non c'est pas suffisant vous faites d'abord ça regardez ça a changé
+3:12:263 heures, 12 minutes et 26 secondesalors la deuxième c'est que c'est dans la méthode clone dans la méthode clone de banque account
+3:12:333 heures, 12 minutes et 33 secondesici alors vous clonez le compte mais là vous allez dire également banque à 40.7
+3:12:433 heures, 12 minutes et 43 secondescustomer de quoi
+3:12:563 heures, 12 minutes et 56 secondesalors c'est à dire ici donc de 10 c'est-à-dire
+3:13:113 heures, 13 minutes et 11 secondesici là c'est clair donc je dis parce que ça c'est des attributs composés c'est à dire c'est des objets et quand il y a
+3:13:183 heures, 13 minutes et 18 secondesdes objets il faut dire quand je vais cloner ça parce que ça c'est pour les attributs de type innt ça c'est des des c'est-à-dire c'est pas des classes ça
+3:13:263 heures, 13 minutes et 26 secondesc'est des primitives il y a pas de problème il y a pas de problème même pour string et pas de problème parce que même si c'est une classe et pas de souci
+3:13:353 heures, 13 minutes et 35 secondesmais par contre pour pour les objets non donc c'est à dire si vous voulez cloner il faut dire que quand je clone le compte je voudrais
+3:13:443 heures, 13 minutes et 44 secondeségalement cloner son casque de ce compte que j'ai exactement il égale le clone de du Castorama de cet
+3:13:523 heures, 13 minutes et 52 secondesobjet là alors avec ça ce que vous avez maintenant réglé le problème monsieur par exemple
+3:14:033 heures, 14 minutes et 3 secondesc'est la même chose mais après modification donc après j'ai modifié le nom du casque
+3:14:113 heures, 14 minutes et 11 secondesdu castor mardi compte 1 mais je vois que le compte 3 n'a pas changé c'est-à-dire il s'agit maintenant de de
+3:14:183 heures, 14 minutes et 18 secondesdeux objets qui sont différents c'est à dire maintenant de la situation que j'ai je sais pas pourquoi j'ai effacé la
+3:14:273 heures, 14 minutes et 27 secondessituation que j'ai c'est en quelque sorte ça devrait être la dernière chose que je
+3:14:363 heures, 14 minutes et 36 secondesdois faire parce que sinon je terminerai jamais cette présentation j'ai maintenant account 1 dans la
+3:14:453 heures, 14 minutes et 45 secondesmémoire à 41 avec 100 km
+3:15:063 heures, 15 minutes et 6 secondeset quand je fixe 3 = 41
+3:15:163 heures, 15 minutes et 16 secondesça me donne exactement dans la mémoire ça me donne un objet à 43 43
+3:15:243 heures, 15 minutes et 24 secondesqui incline une copie identique de cet objet là avec ses attributs les mêmes attributs
+3:15:343 heures, 15 minutes et 34 secondeset dans lequel castomane maintenant c'est également c'est il fait
+3:15:413 heures, 15 minutes et 41 secondesréférence vers un autre objet Castorama c'est un clone
+3:15:523 heures, 15 minutes et 52 secondesdonc ça c'est un clone de celui là explique que quand je change maintenant
+3:16:013 heures, 16 minutes et 1 secondele nom ici ça va pas changer là parce qu'il s'agit de deux objets qui sont différents
+3:16:333 heures, 16 minutes et 33 secondesalors maintenant c'est pour les primitives intiggers string tu n'as qu'à tester alors regarde on a déjà longue
+3:16:453 heures, 16 minutes et 45 secondesà 40 il est de quelle ici langue c'est une classe d'accord
+3:16:523 heures, 16 minutes et 52 secondeson va changer ben écoutez on va juste tester on a changé ici le on a changé ici le
+3:17:003 heures et 17 minutesrisque m'a changé le client c'est ici maintenant on va changer le
+3:17:183 heures, 17 minutes et 18 secondesalors ici donc j'ai changé là ça a changé mais là ça n'a pas changé donc ça
+3:17:243 heures, 17 minutes et 24 secondesveut dire que pour les les enveloppes
+3:17:283 heures, 17 minutes et 28 secondes[Musique]
+3:17:303 heures, 17 minutes et 30 secondesavec F majuscule etc etc etc ils sont clowns c'est-à-dire par défaut
+3:17:383 heures, 17 minutes et 38 secondesmême si c'est des objets ils sont clonés c'est normal parce qu'on peut pas le on peut pas rentrer dans la structure de ce
+3:17:453 heures, 17 minutes et 45 secondestype donc c'est ça c'est Java qui le fait alors c'est pareil pour string vous voyez donc string ici j'ai changé la
+3:17:533 heures, 17 minutes et 53 secondesstring c'est un objet je n'ai pas besoin de cloner le string parce que pour les strings les langues et tout ça donc ils sont ils sont clowns il y a pas de
+3:18:013 heures, 18 minutes et 1 secondeproblème mais par contre pour les classes que vous criez vous-même les c'est-à-dire les objets composés non il
+3:18:093 heures, 18 minutes et 9 secondesfaut c'est à vous de les cloner OK
+3:18:163 heures, 18 minutes et 16 secondesalors en fait c'est fait exprès pourquoi parce que parfois on n'a pas besoin de dupliquer je vous donne un exemple par exemple dans les logiciels de dessin
+3:18:253 heures, 18 minutes et 25 secondesici dans les logiciels de dessin que je viens de vous montrer vous prenez
+3:18:323 heures, 18 minutes et 32 secondesvous prenez par exemple
+3:18:423 heures, 18 minutes et 42 secondesvous prenez par exemple ici de forme qui sont quasiment les mêmes
+3:18:493 heures, 18 minutes et 49 secondespourquoi j'ai tout ça alors la prochaine fois donc je vais vous rappeler un peu des trucs là de la programmation réseau parce que c'est
+3:18:573 heures, 18 minutes et 57 secondesimportant également
+3:19:113 heures, 19 minutes et 11 secondesalors je prends par exemple quand vous utilisez un logiciel de dessin comme par exemple ici par exemple vous dessinez ça vous
+3:19:203 heures, 19 minutes et 20 secondesfaites vous prenez ça vous changer vous mettez ça d'accord et vous faites contrôle ces contrôler
+3:19:293 heures, 19 minutes et 29 secondesvous avez par exemple la couleur dans l'objet ça c'est l'orange c'est une couleur c'est un objet c'est une classe dans laquelle vous avez le rouge le vert
+3:19:383 heures, 19 minutes et 38 secondesle bleu d'accord alors maintenant la question qu'il faut se poser est-ce que est-ce que dans mon est ce que j'ai
+3:19:453 heures, 19 minutes et 45 secondesbesoin si je fais un clone un clone de toutes les propriétés il y a combien d'objets color que j'ai avant en mémoire
+3:19:523 heures, 19 minutes et 52 secondesici deux objets collés ils ont les mêmes
+3:20:013 heures, 20 minutes et 1 secondevaleurs des moments qu'ils ont les mêmes valeurs ça veut dire je suis en train de perdre l'espace mémoire donc et d'ailleurs vous allez voir beaucoup de d'objets qui ont
+3:20:103 heures, 20 minutes et 10 secondesles mêmes les mêmes couleurs et quand vous avez des objets qui ont les mêmes couleurs ça sert à rien de dupliquer en mémoire donc si ce qui explique que
+3:20:193 heures, 20 minutes et 19 secondesquand on clown on va cloner que les quelques attributs mais l'autre attributs vont rester les partager mais
+3:20:273 heures, 20 minutes et 27 secondespar contre ici quand je change la couleur si c'est par exemple la couleur il est partagée c'est un objet partagé
+3:20:363 heures, 20 minutes et 36 secondesmais qu'est-ce qui se passe quand je change la couleur de cet objet là je mets ça et normalement l'autre il doit changer
+3:20:443 heures, 20 minutes et 44 secondeségalement n'est-ce pas voilà je le fais je préfère je fais par
+3:20:503 heures, 20 minutes et 50 secondespropriété de la forme alors j'arrive ici à la forme remplissage je vais dire je vais changer la couleur de fond je vais
+3:20:583 heures, 20 minutes et 58 secondesfaire ça donc c'est juste vous dire il y a d'autres des indicateurs
+3:21:053 heures, 21 minutes et 5 secondesqui font que et qui vont nous éviter de dupliquer les attributs c'est à dire quand c'est la même chose il va le
+3:21:123 heures, 21 minutes et 12 secondesgarder le même objet en mémoire mais dès que je change la tribu il crée une copie pour ne pas influencer les autres mais
+3:21:193 heures, 21 minutes et 19 secondesça c'est pas le c'est pas le l'objet du patin que donc il y a d'autre paternes qu'on pourra utiliser qui vont nous éviter donc de dupliquer beaucoup
+3:21:273 heures, 21 minutes et 27 secondesd'objets en mémoire c'est un objet immédiable c'est un objet
+3:21:393 heures, 21 minutes et 39 secondesqu'on peut pas modifier une fois qu'il est créé une fois qu'il est créé il a des attributs par exemple la couleur une
+3:21:473 heures, 21 minutes et 47 secondesfois qu'il écrit il est dans la par exemple j'ai compris ce que vous voulez dire c'est à dire que quand vous êtes dans cette situation là
+3:21:553 heures, 21 minutes et 55 secondesdans votre mémoire vous avez un seul objet que là qui est orange mémoire mais dès que vous changez la couleur il va
+3:22:033 heures, 22 minutes et 3 secondescréer un deuxième objet mais s'il y a une autre par exemple je dessine un autre rectangle et je lui donne la même couleur il va utiliser une même couleur
+3:22:123 heures, 22 minutes et 12 secondesqui existe dans la mémoire donc c'est pour ne pas dupliquer c'est à dire que effectivement les objets colors c'est des objets immuables
+3:22:193 heures, 22 minutes et 19 secondesc'est à dire que une fois qu'on fait immuable c'est-à-dire on va mélanger beaucoup de choses c'est-à-dire mieux et
+3:22:273 heures, 22 minutes et 27 secondeslimitabilité c'est-à-dire une fois que l'objet est créé ben il a ses attributs mais je peux pas changer je peux pas
+3:22:333 heures, 22 minutes et 33 secondeschanger ces attributs mais c'est pas c'est pas ça la raison il y a beaucoup de techniques qui sont
+3:22:403 heures, 22 minutes et 40 secondesutilisées donc on aura l'occasion de de découvrir ça dans l'épisode numéro combien alors il y a d'autres paternes que vous
+3:22:493 heures, 22 minutes et 49 secondesallez étudier mais pour le moment je pense on va s'arrêter à ce niveau là
+3:22:573 heures, 22 minutes et 57 secondesest-ce que c'est bon j'ai répondu à la question c'était quoi
+3:23:093 heures, 23 minutes et 9 secondesalors en fait j'allais demander dans la vie réelle le design
+3:23:193 heures, 23 minutes et 19 secondesdans la vérité la
+3:23:313 heures, 23 minutes et 31 secondesvérités
+3:23:403 heures, 23 minutes et 40 secondesdonc parfois on fait et on fait une copie à côté pour modifier sans toucher
+3:23:473 heures, 23 minutes et 47 secondesau précédent donc voilà exactement ben voilà aujourd'hui donc vous avez appris pas beaucoup beaucoup de choses à travers cet exemple là nous
+3:23:563 heures, 23 minutes et 56 secondesavons quand même étudié trois patins la partie création il vous reste juste
+3:24:083 heures, 24 minutes et 8 secondesFactory méthode et abstract Factory après mais pour le moment la prochaine fois donc on aura l'occasion d'étudier d'autres patins qui s'entraînent
+3:24:163 heures, 24 minutes et 16 secondesintéressants comme composite décorateur proxy adaptable state vraiment il y a
+3:24:243 heures, 24 minutes et 24 secondesencore de des patates qui sont très importants à comprendre template méthode etc
+3:24:453 heures, 24 minutes et 45 secondesj'espère que ça va prendre beaucoup de temps allez-y alors je vais arrêter
+3:24:543 heures, 24 minutes et 54 secondesmaintenant on a terminé forcément je veux me connecter avec mon PC
+3:25:013 heures, 25 minutes et 1 secondealors je vais arrêter mon partage OK
+3:25:093 heures, 25 minutes et 9 secondeset voilà au fait
+3:25:203 heures, 25 minutes et 20 secondesouvrir mon écran j'ai des soucis
+3:25:323 heures, 25 minutes et 32 secondesc'est par rapport à cette partie là le coche originaire
+3:25:433 heures, 25 minutes et 43 secondesalors que cross origine alors
+3:25:533 heures, 25 minutes et 53 secondesd'abord est-ce que tu as dans le fichier alors je fais la configuration au niveau de la guitare
+3:26:013 heures, 26 minutes et 1 secondec'est ça oui bien sûr c'est-à-dire ton système il est sécurisé c'est ça
+3:26:223 heures, 26 minutes et 22 secondesla configuration si tu vas vers le le micro service lui-même castor Maroc par exemple
+3:26:303 heures, 26 minutes et 30 secondesil va falloir enlever la crosse origine
+3:26:393 heures, 26 minutes et 39 secondescomment Monsieur est-ce que tu as utilisé la notation cross origine donc estomac et les autres non
+3:26:593 heures, 26 minutes et 59 secondespas de souci tu montres une venterie
+3:27:203 heures, 27 minutes et 20 secondespas de problème alors dans ce cas là ton problème alors ton problème c'est que l'adresse que tu envoies n'est pas bonne tout
+3:27:283 heures, 27 minutes et 28 secondessimplement c'est dans la partie front angular tu
+3:27:383 heures, 27 minutes et 38 secondesregardes l'URL tu trouveras que dans ton y aurait il y a une erreur
+3:27:553 heures, 27 minutes et 55 secondesça doit être majuscule c'est-à-dire si les noms des microservices qui sont enregistrés dans
+3:28:023 heures, 28 minutes et 2 secondesdans eurica Discovery l'enregistre tous les services en
+3:28:083 heures, 28 minutes et 8 secondesmajuscule même si pour d'abord voir est-ce que vous
+3:28:183 heures, 28 minutes et 18 secondesarrivez à avoir les données si vous les avez sur le blog
+3:28:283 heures, 28 minutes et 28 secondesoui maintenant ça va marcher
+3:28:393 heures, 28 minutes et 39 secondesok alors pour inventory ça va passer mais
+3:28:483 heures, 28 minutes et 48 secondespour l'autre ça va pas passer pour Castorama
+3:28:563 heures, 28 minutes et 56 secondesça devrait marcher maintenant en tout cas sinon tu devrais pas avoir
+3:29:043 heures, 29 minutes et 4 secondesle même problème voilà vous regardez Corse vous dites il y a un
+3:29:153 heures, 29 minutes et 15 secondesproblème de Cos mais en réalité c'est l'urine que tu as tapé qui n'est pas qui est refusé ok
+3:29:263 heures, 29 minutes et 26 secondes[Musique]
+3:29:453 heures, 29 minutes et 45 secondessi tu veux évite la version 20 tu as utilisé la version 19
+3:29:523 heures, 29 minutes et 52 secondestu travailles la version 19 je veux mettre dans l'interface donc en
+3:30:033 heures, 30 minutes et 3 secondesligne de commande j'ouvre à mon avis
+3:30:173 heures, 30 minutes et 17 secondesc'est quoi le chemin pour changer de lecteur tu mets il n'y a
+3:30:283 heures, 30 minutes et 28 secondespas de il y a pas de change maintenant tu fasses tout ça tu mets juste des deux points entre eux OK
+3:30:563 heures, 30 minutes et 56 secondestu sors dans le et tu sors dans le source
+3:31:033 heures, 31 minutes et 3 secondesallez OK
+3:31:333 heures, 31 minutes et 33 secondesalors donc là tu as un problème de version de Java donc il faut aller chez
+3:31:423 heures, 31 minutes et 42 secondesles variables d'environnement
+3:31:533 heures, 31 minutes et 53 secondesla version c'est comme si pour lui dans la javaro mais il y a la version 5 environnement
+3:32:013 heures, 32 minutes et 1 secondeoui je suis là-bas alors que tu as alors donc j'avais avant que tu as Java oui
+3:32:083 heures, 32 minutes et 8 secondesd'accord alors maintenant il se trouve que la version que tu as là les plus récente d'accord alors tu vas tu vas
+3:32:183 heures, 32 minutes et 18 secondesprendre le chemin de Java 17 tu vas te faire prendre fraise là où tu
+3:32:273 heures, 32 minutes et 27 secondesas installé le GDK est-ce que tu es Java 17
+3:32:393 heures, 32 minutes et 39 secondesje veux vérifier tu vas vers programme programme
+3:32:463 heures, 32 minutes et 46 secondes[Musique]
+3:32:513 heures, 32 minutes et 51 secondesen tout cas il faut prendre une version plus dangereux
+3:32:593 heures, 32 minutes et 59 secondestu prends le chemin vers non il faut rentrer d'abord dans Java
+3:33:083 heures, 33 minutes et 8 secondesvoilà tu prends maintenant le chemin dans le bus
+3:33:203 heures, 33 minutes et 20 secondeset rajoute
+3:33:303 heures, 33 minutes et 30 secondesmodifier la variable et tu copies
+3:33:403 heures, 33 minutes et 40 secondesje veux ok ok mais il va falloir relancer le
+3:33:523 heures, 33 minutes et 52 secondeslundi de commande une deuxième fois bien sûr
+3:34:013 heures, 34 minutes et 1 secondeparce que là la version 19 il est basée sur quarkus et quarkus donc il utilise une version plus récente de Java
+3:34:113 heures, 34 minutes et 11 secondesdonc je mets ici de deux points
+3:34:203 heures, 34 minutes et 20 secondes[Musique]
+3:34:463 heures, 34 minutes et 46 secondes[Musique]
+3:35:063 heures, 35 minutes et 6 secondesalors si ta version supporte la gvm11 ça devrait marcher OK
+3:35:353 heures, 35 minutes et 35 secondesun peu de temps
+3:35:493 heures, 35 minutes et 49 secondesle truc de Corse origine la configuration du défi
+3:35:593 heures, 35 minutes et 59 secondessi tu n'as pas configuré ça va pas marcher pour les products ok donc la configuration
+3:36:203 heures, 36 minutes et 20 secondesvoilà il a démarré tu autorise le port oui
+3:36:363 heures, 36 minutes et 36 secondesune version plus récente de Java alors je vous recommande de mettre dans javaroom Java 17 comme ça vous êtes tranquille
+3:36:523 heures, 36 minutes et 52 secondesparce qu'en fait tu peux l'exécuter avec Java 11 comme tu as vu mais tu peux également l'exécuter avec Java 17 mais oui non parce que 8 maintenant il faut
+3:37:013 heures, 37 minutes et 1 secondel'oublier il faut pas
+3:37:153 heures, 37 minutes et 15 secondestu veux partager toi aussi ta machine
+3:37:263 heures, 37 minutes et 26 secondesje pense que il faut être un vêtement jaune bah écoutez il se trouve que je
+3:37:353 heures, 37 minutes et 35 secondespréférais rester en jaune pendant les weekends donc là c'est la troisième séance
+3:37:433 heures, 37 minutes et 43 secondesengendre je savais que je vais terminer engendre les dizaines de
+3:37:513 heures, 37 minutes et 51 secondes[Rires]
+3:37:553 heures, 37 minutes et 55 secondes[Musique]
+3:37:593 heures, 37 minutes et 59 secondesmonsieur alors je suis je suis en train de m'amuser à sur une application et j'ai
+3:38:083 heures, 38 minutes et 8 secondesun petit souci au niveau avec un TOS et c'est ce domaine
+3:38:183 heures, 38 minutes et 18 secondesje suis en train de m'amuser à utiliser un peu links le problème c'est que à chaque fois je me confronte à au nom de
+3:38:253 heures, 38 minutes et 25 secondesdomaine qui vient sans me mettre soit supprimé soit faire en sorte que ça passe par la dette ou forcément en fait
+3:38:333 heures, 38 minutes et 33 secondesah d'accord d'accord oui c'est vrai c'est un problème il y a un problème là-dessus honnêtement bon ça c'est les
+3:38:403 heures, 38 minutes et 40 secondeslinks là ne sert à rien encore en tout cas de toute façon lui sert juste à cliquer dessus mais pour l'application
+3:38:473 heures, 38 minutes et 47 secondesfrontale donc en principe il faut créer la documentation avec la documentation Swagger et tout ça mais à mon avis vous
+3:38:563 heures, 38 minutes et 56 secondeslaissez tomber parce que spring de ta race ça c'est juste pour bricoler des solutions mais après un moment donné il
+3:39:033 heures, 39 minutes et 3 secondesfaut vraiment créer un reste contrôleur dans lequel vous respectez les pratiques etc mais ça c'est ça c'est une solution
+3:39:103 heures, 39 minutes et 10 secondesplutôt plus rapide mais quand vous passez via la guitare il va falloir configurer la Gateway il faut ajouter un filtre dans la Gateway pour lui dire
+3:39:193 heures, 39 minutes et 19 secondesmais c'est tout ça c'est un peu pas forcément
+3:39:363 heures, 39 minutes et 36 secondesla prochaine fois je vous donnerai les éléments de la solution
+3:39:463 heures, 39 minutes et 46 secondeson démarre au fait angular par la pression si on ferme
+3:39:533 heures, 39 minutes et 53 secondesl'application revient c'est salir comment bloque le salut
+3:39:593 heures, 39 minutes et 59 secondesil faut faire contrôle C pour la console c'est pour l'arrêter il s'arrête et
+3:40:093 heures, 40 minutes et 9 secondesaprès tu relances ok pas de problème merci ok je suis content on a beaucoup travaillé
+3:40:173 heures, 40 minutes et 17 secondesaujourd'hui donc il y a un échange comme ça c'est bien bon allez donc il faut qu'on arrête parce que il faut que je pars avec les
+3:40:253 heures, 40 minutes et 25 secondesplein de choses et aussi j'ai un cours demain il faut que je vois également ce que je dois faire
+
