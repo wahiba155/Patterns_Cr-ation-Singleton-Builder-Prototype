@@ -1,0 +1,18 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.SearchTest
+=== Predicate, expressions lambda, AND et OR ===
+Total : 10
+Courants (Predicate anonyme) : 4 ; ids=[5, 6, 8, 9]
+Epargne (lambda) : 6 ; ids=[1, 2, 3, 4, 7, 10]
+Actives : 5 ; ids=[2, 5, 7, 8, 9]
+Courants AND actives : 3 ; ids=[5, 8, 9]
+Actives OR USD : 7 ; ids=[2, 5, 6, 7, 8, 9, 10]
+Exemple de resultat au format JSON :
+{
+  "accountId" : 2,
+  "balance" : 19614.276497375762,
+  "currency" : "USD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "ACTIVATED"
+}
+OK : les cinq recherches correspondent aux criteres ; &&, ||, and et or verifies.
+Code de sortie : 0

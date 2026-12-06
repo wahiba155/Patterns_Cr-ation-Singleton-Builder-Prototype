@@ -1,0 +1,65 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.JsonTest populate
+=== JSON des dix comptes de populateData() ===
+[ {
+  "accountId" : 1,
+  "balance" : 10984.361148522421,
+  "currency" : "MAD",
+  "type" : "CURRENT_ACCOUNT",
+  "status" : "CREATED"
+}, {
+  "accountId" : 2,
+  "balance" : 10685.511177480894,
+  "currency" : "USD",
+  "type" : "CURRENT_ACCOUNT",
+  "status" : "ACTIVATED"
+}, {
+  "accountId" : 3,
+  "balance" : 18971.199142063007,
+  "currency" : "MAD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "ACTIVATED"
+}, {
+  "accountId" : 4,
+  "balance" : 13834.45373027104,
+  "currency" : "MAD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "ACTIVATED"
+}, {
+  "accountId" : 5,
+  "balance" : 16995.420177070588,
+  "currency" : "USD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "ACTIVATED"
+}, {
+  "accountId" : 6,
+  "balance" : 18151.770391494418,
+  "currency" : "MAD",
+  "type" : "CURRENT_ACCOUNT",
+  "status" : "CREATED"
+}, {
+  "accountId" : 7,
+  "balance" : 18868.25182227147,
+  "currency" : "MAD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "CREATED"
+}, {
+  "accountId" : 8,
+  "balance" : 19203.825133342252,
+  "currency" : "MAD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "ACTIVATED"
+}, {
+  "accountId" : 9,
+  "balance" : 18622.10691836741,
+  "currency" : "MAD",
+  "type" : "CURRENT_ACCOUNT",
+  "status" : "ACTIVATED"
+}, {
+  "accountId" : 10,
+  "balance" : 18990.597033144346,
+  "currency" : "MAD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "CREATED"
+} ]
+OK : liste JSON de 10 comptes, relue par ObjectMapper.
+Code de sortie : 0

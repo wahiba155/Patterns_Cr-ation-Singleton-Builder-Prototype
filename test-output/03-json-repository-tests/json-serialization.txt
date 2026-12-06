@@ -1,0 +1,25 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.JsonTest
+=== Un compte en JSON ===
+{
+  "accountId" : 1,
+  "balance" : 10000.0,
+  "currency" : "MAD",
+  "type" : "CURRENT_ACCOUNT",
+  "status" : "CREATED"
+}
+=== Une liste de comptes en JSON ===
+[ {
+  "accountId" : 1,
+  "balance" : 10000.0,
+  "currency" : "MAD",
+  "type" : "CURRENT_ACCOUNT",
+  "status" : "CREATED"
+}, {
+  "accountId" : 2,
+  "balance" : 20000.0,
+  "currency" : "USD",
+  "type" : "SAVING_ACCOUNT",
+  "status" : "ACTIVATED"
+} ]
+OK : objet et liste serialises, JSON formate et valeurs verifies.
+Code de sortie : 0
