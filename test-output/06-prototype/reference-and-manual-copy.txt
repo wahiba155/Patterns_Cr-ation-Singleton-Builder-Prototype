@@ -1,0 +1,10 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.ReferenceCopyTest
+=== Affectation d'une reference et copie manuelle ===
+Avant modification : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+Original apres modification : BankAccount{accountId=1, balance=88888.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+Reference affectee          : BankAccount{accountId=1, balance=88888.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+Copie manuelle              : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+original == reference : true
+original == copie manuelle : false
+OK : l'affectation partage l'objet ; la copie manuelle conserve son solde.
+Code de sortie : 0

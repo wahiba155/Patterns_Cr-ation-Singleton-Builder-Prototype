@@ -1,0 +1,10 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.PrototypeTest
+=== Prototype : super.clone() ===
+Original : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+Clone    : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+original == clone : false
+Apres modification du solde original :
+Original : BankAccount{accountId=1, balance=88888.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+Clone    : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+OK : objets distincts ; solde, identifiant Long et devise String independants.
+Code de sortie : 0

@@ -1,0 +1,11 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.CustomerCloneTest
+=== Clonage profond d'un compte compose ===
+Avant - original : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED, customer=Customer{id=1, name='Mohamed'}}
+Avant - clone    : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED, customer=Customer{id=1, name='Mohamed'}}
+Apres modification du nom dans le compte original :
+Original : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED, customer=Customer{id=1, name='Hassan'}}
+Clone    : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED, customer=Customer{id=1, name='Mohamed'}}
+original == clone : false
+original.customer == clone.customer : false
+OK : Customer independants ; original=Hassan, clone=Mohamed ; client absent accepte.
+Code de sortie : 0

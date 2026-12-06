@@ -1,0 +1,7 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.PrototypeTest custom
+=== Prototype : super.clone() ===
+Original : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+Clone    : BankAccount{accountId=1, balance=0.0, currency='MAD', type=SAVING_ACCOUNT, status=CREATED}
+original == clone : false
+OK : seul le solde du clone est remis a zero dans clone().
+Code de sortie : 0
