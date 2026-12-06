@@ -18,7 +18,7 @@ public class BankDirectorTest {
                 || account.getStatus() != AccountStatus.ACTIVATED) {
             throw new AssertionError("Construction incorrecte");
         }
-        AccountRepositoryImpl repository = new AccountRepositoryImpl();
+        AccountRepositoryImpl repository = AccountRepositoryImpl.getInstance();
         repository.populateData();
         repository.findAll().forEach(System.out::println);
         if (repository.findAll().size() != 10

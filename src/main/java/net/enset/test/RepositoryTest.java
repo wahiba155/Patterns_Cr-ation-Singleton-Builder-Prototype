@@ -9,7 +9,7 @@ import java.util.List;
 
 public class RepositoryTest {
     public static void main(String[] args) {
-        AccountRepositoryImpl repository = new AccountRepositoryImpl();
+        AccountRepositoryImpl repository = AccountRepositoryImpl.getInstance();
         repository.populateData();
         List<BankAccount> accounts = repository.findAll();
         System.out.println("=== Dix comptes generes par populateData() ===");

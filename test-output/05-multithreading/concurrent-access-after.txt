@@ -1,0 +1,323 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.ConcurrentRepositoryTest
+=== Execution 1 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-2 : compteur=47, taille=47
+Compte-1 : compteur=62, taille=62
+Compte-3 : compteur=72, taille=72
+Compte-5 : compteur=88, taille=88
+Compte-9 : compteur=91, taille=91
+Compte-4 : compteur=93, taille=93
+Compte-7 : compteur=96, taille=96
+Compte-10 : compteur=96, taille=96
+Compte-6 : compteur=96, taille=96
+Compte-8 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 2 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-5 : compteur=35, taille=35
+Compte-8 : compteur=52, taille=52
+Compte-9 : compteur=62, taille=62
+Compte-7 : compteur=74, taille=74
+Compte-10 : compteur=80, taille=80
+Compte-1 : compteur=88, taille=88
+Compte-2 : compteur=93, taille=93
+Compte-3 : compteur=98, taille=98
+Compte-4 : compteur=100, taille=100
+Compte-6 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 3 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-10 : compteur=39, taille=39
+Compte-5 : compteur=54, taille=54
+Compte-6 : compteur=57, taille=57
+Compte-4 : compteur=71, taille=71
+Compte-9 : compteur=76, taille=76
+Compte-2 : compteur=77, taille=77
+Compte-8 : compteur=83, taille=83
+Compte-1 : compteur=96, taille=96
+Compte-3 : compteur=99, taille=99
+Compte-7 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 4 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-2 : compteur=22, taille=22
+Compte-7 : compteur=36, taille=36
+Compte-1 : compteur=53, taille=53
+Compte-6 : compteur=62, taille=62
+Compte-9 : compteur=67, taille=67
+Compte-5 : compteur=76, taille=76
+Compte-3 : compteur=87, taille=87
+Compte-10 : compteur=95, taille=95
+Compte-4 : compteur=98, taille=98
+Compte-8 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 5 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-1 : compteur=37, taille=37
+Compte-8 : compteur=62, taille=62
+Compte-9 : compteur=74, taille=74
+Compte-3 : compteur=81, taille=81
+Compte-2 : compteur=94, taille=94
+Compte-4 : compteur=96, taille=96
+Compte-5 : compteur=97, taille=97
+Compte-6 : compteur=99, taille=99
+Compte-7 : compteur=99, taille=99
+Compte-10 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 6 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-7 : compteur=40, taille=40
+Compte-10 : compteur=50, taille=50
+Compte-8 : compteur=61, taille=61
+Compte-1 : compteur=76, taille=76
+Compte-9 : compteur=85, taille=85
+Compte-6 : compteur=86, taille=86
+Compte-4 : compteur=87, taille=87
+Compte-5 : compteur=93, taille=93
+Compte-2 : compteur=96, taille=96
+Compte-3 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 7 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-7 : compteur=24, taille=24
+Compte-5 : compteur=42, taille=42
+Compte-6 : compteur=56, taille=56
+Compte-10 : compteur=66, taille=66
+Compte-2 : compteur=76, taille=76
+Compte-1 : compteur=78, taille=78
+Compte-3 : compteur=86, taille=86
+Compte-8 : compteur=97, taille=97
+Compte-9 : compteur=99, taille=99
+Compte-4 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 8 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-7 : compteur=43, taille=43
+Compte-1 : compteur=55, taille=55
+Compte-8 : compteur=67, taille=67
+Compte-10 : compteur=78, taille=78
+Compte-4 : compteur=86, taille=86
+Compte-3 : compteur=90, taille=90
+Compte-2 : compteur=92, taille=92
+Compte-5 : compteur=92, taille=92
+Compte-6 : compteur=94, taille=94
+Compte-9 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 9 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-4 : compteur=26, taille=26
+Compte-5 : compteur=50, taille=50
+Compte-3 : compteur=68, taille=68
+Compte-6 : compteur=71, taille=71
+Compte-8 : compteur=72, taille=72
+Compte-9 : compteur=80, taille=80
+Compte-10 : compteur=83, taille=83
+Compte-7 : compteur=95, taille=95
+Compte-1 : compteur=98, taille=98
+Compte-2 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 10 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-4 : compteur=19, taille=19
+Compte-10 : compteur=65, taille=65
+Compte-3 : compteur=69, taille=69
+Compte-9 : compteur=74, taille=74
+Compte-8 : compteur=79, taille=79
+Compte-1 : compteur=89, taille=89
+Compte-7 : compteur=90, taille=90
+Compte-5 : compteur=99, taille=99
+Compte-2 : compteur=99, taille=99
+Compte-6 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 11 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-10 : compteur=17, taille=17
+Compte-6 : compteur=53, taille=53
+Compte-9 : compteur=70, taille=70
+Compte-4 : compteur=85, taille=85
+Compte-8 : compteur=92, taille=92
+Compte-5 : compteur=96, taille=96
+Compte-7 : compteur=97, taille=97
+Compte-3 : compteur=99, taille=99
+Compte-1 : compteur=100, taille=100
+Compte-2 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 12 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-2 : compteur=38, taille=38
+Compte-9 : compteur=57, taille=57
+Compte-7 : compteur=62, taille=62
+Compte-4 : compteur=71, taille=71
+Compte-3 : compteur=78, taille=78
+Compte-5 : compteur=80, taille=80
+Compte-10 : compteur=86, taille=86
+Compte-1 : compteur=91, taille=91
+Compte-6 : compteur=95, taille=95
+Compte-8 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 13 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-1 : compteur=50, taille=50
+Compte-7 : compteur=67, taille=67
+Compte-10 : compteur=68, taille=68
+Compte-5 : compteur=83, taille=83
+Compte-4 : compteur=84, taille=84
+Compte-8 : compteur=87, taille=87
+Compte-6 : compteur=90, taille=90
+Compte-3 : compteur=92, taille=92
+Compte-9 : compteur=96, taille=96
+Compte-2 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 14 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-4 : compteur=34, taille=34
+Compte-9 : compteur=45, taille=45
+Compte-8 : compteur=47, taille=47
+Compte-2 : compteur=56, taille=56
+Compte-3 : compteur=66, taille=66
+Compte-7 : compteur=86, taille=86
+Compte-1 : compteur=90, taille=90
+Compte-10 : compteur=92, taille=92
+Compte-5 : compteur=95, taille=95
+Compte-6 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 15 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-9 : compteur=42, taille=42
+Compte-4 : compteur=59, taille=59
+Compte-10 : compteur=63, taille=63
+Compte-1 : compteur=78, taille=78
+Compte-2 : compteur=82, taille=82
+Compte-3 : compteur=87, taille=87
+Compte-6 : compteur=88, taille=88
+Compte-8 : compteur=97, taille=97
+Compte-7 : compteur=100, taille=100
+Compte-5 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 16 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-1 : compteur=48, taille=48
+Compte-7 : compteur=63, taille=63
+Compte-8 : compteur=74, taille=74
+Compte-9 : compteur=76, taille=76
+Compte-3 : compteur=83, taille=83
+Compte-6 : compteur=88, taille=88
+Compte-4 : compteur=93, taille=93
+Compte-10 : compteur=99, taille=99
+Compte-2 : compteur=99, taille=99
+Compte-5 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 17 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-9 : compteur=58, taille=58
+Compte-8 : compteur=70, taille=70
+Compte-1 : compteur=71, taille=71
+Compte-6 : compteur=74, taille=74
+Compte-4 : compteur=75, taille=75
+Compte-2 : compteur=82, taille=82
+Compte-3 : compteur=91, taille=91
+Compte-7 : compteur=92, taille=92
+Compte-10 : compteur=92, taille=92
+Compte-5 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 18 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-2 : compteur=26, taille=26
+Compte-7 : compteur=39, taille=39
+Compte-5 : compteur=55, taille=55
+Compte-4 : compteur=75, taille=75
+Compte-6 : compteur=78, taille=78
+Compte-1 : compteur=79, taille=79
+Compte-10 : compteur=83, taille=83
+Compte-9 : compteur=87, taille=87
+Compte-8 : compteur=100, taille=100
+Compte-3 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 19 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-4 : compteur=45, taille=45
+Compte-9 : compteur=58, taille=58
+Compte-5 : compteur=73, taille=73
+Compte-10 : compteur=78, taille=78
+Compte-2 : compteur=84, taille=84
+Compte-8 : compteur=85, taille=85
+Compte-1 : compteur=86, taille=86
+Compte-7 : compteur=93, taille=93
+Compte-3 : compteur=97, taille=97
+Compte-6 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+=== Execution 20 / 20 (nouvelle JVM) ===
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-3 : compteur=36, taille=36
+Compte-4 : compteur=55, taille=55
+Compte-5 : compteur=71, taille=71
+Compte-10 : compteur=74, taille=74
+Compte-2 : compteur=84, taille=84
+Compte-8 : compteur=88, taille=88
+Compte-6 : compteur=91, taille=91
+Compte-1 : compteur=96, taille=96
+Compte-7 : compteur=97, taille=97
+Compte-9 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+Repetitions : 20 ; executions avec anomalie : 0
+Code de sortie : 0

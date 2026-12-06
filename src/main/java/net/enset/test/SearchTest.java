@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 
 public class SearchTest {
     public static void main(String[] args) {
-        AccountRepositoryImpl repository = new AccountRepositoryImpl();
+        AccountRepositoryImpl repository = AccountRepositoryImpl.getInstance();
         repository.populateData();
         List<BankAccount> all = repository.findAll();
         System.out.println("=== Predicate, expressions lambda, AND et OR ===");

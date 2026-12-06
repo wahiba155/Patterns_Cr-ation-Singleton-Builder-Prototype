@@ -1,0 +1,17 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.ConcurrentRepositoryTest
+Instanciation du Singleton (lazy).
+=== Dix threads, dix comptes chacun ; attendu : 100 ===
+Compte-1 : compteur=10, taille=10
+Compte-10 : compteur=20, taille=20
+Compte-9 : compteur=30, taille=30
+Compte-8 : compteur=40, taille=40
+Compte-5 : compteur=50, taille=50
+Compte-6 : compteur=60, taille=60
+Compte-7 : compteur=70, taille=70
+Compte-4 : compteur=80, taille=80
+Compte-2 : compteur=90, taille=90
+Compte-3 : compteur=100, taille=100
+Apres join() : compteur=100, taille HashMap=100
+Comptes parcourus=100, identifiants uniques=100
+OK : 100 comptes, identifiants uniques de 1 a 100, compteur coherent.
+Code de sortie : 0

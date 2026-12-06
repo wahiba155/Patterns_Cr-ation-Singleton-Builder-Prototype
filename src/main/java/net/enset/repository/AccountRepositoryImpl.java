@@ -13,11 +13,24 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 public class AccountRepositoryImpl implements AccountRepository {
+    private static AccountRepositoryImpl instance;
+
     private final Map<Long, BankAccount> bankAccountMap = new HashMap<>();
     private long accountsCount;
 
+    private AccountRepositoryImpl() {
+    }
+
+    public static synchronized AccountRepositoryImpl getInstance() {
+        if (instance == null) {
+            System.out.println("Instanciation du Singleton (lazy).");
+            instance = new AccountRepositoryImpl();
+        }
+        return instance;
+    }
+
     @Override
-    public BankAccount save(BankAccount account) {
+    public synchronized BankAccount save(BankAccount account) {
         Long accountId = ++accountsCount;
         account.setAccountId(accountId);
         bankAccountMap.put(accountId, account);
@@ -25,28 +38,28 @@ public class AccountRepositoryImpl implements AccountRepository {
     }
 
     @Override
-    public List<BankAccount> findAll() {
+    public synchronized List<BankAccount> findAll() {
         return bankAccountMap.values().stream().collect(Collectors.toList());
     }
 
     @Override
-    public Optional<BankAccount> findById(Long id) {
+    public synchronized Optional<BankAccount> findById(Long id) {
         return Optional.ofNullable(bankAccountMap.get(id));
     }
 
     @Override
-    public List<BankAccount> search(Predicate<BankAccount> predicate) {
+    public synchronized List<BankAccount> search(Predicate<BankAccount> predicate) {
         return bankAccountMap.values().stream().filter(predicate).collect(Collectors.toList());
     }
 
     @Override
-    public BankAccount update(BankAccount account) {
+    public synchronized BankAccount update(BankAccount account) {
         bankAccountMap.put(account.getAccountId(), account);
         return account;
     }
 
     @Override
-    public void deleteById(Long id) {
+    public synchronized void deleteById(Long id) {
         bankAccountMap.remove(id);
     }
 
@@ -60,9 +73,17 @@ public class AccountRepositoryImpl implements AccountRepository {
                     .build();
             save(account);
         }
+        synchronized (this) {
+            System.out.printf("%s : compteur=%d, taille=%d%n",
+                    Thread.currentThread().getName(), accountsCount, bankAccountMap.size());
+        }
     }
 
-    public long getAccountsCount() {
+    public synchronized long getAccountsCount() {
         return accountsCount;
+    }
+
+    public synchronized int getStoredAccountsCount() {
+        return bankAccountMap.size();
     }
 }

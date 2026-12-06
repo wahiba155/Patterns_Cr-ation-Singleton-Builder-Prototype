@@ -17,7 +17,7 @@ public class JsonTest {
         ObjectMapper verifier = new ObjectMapper();
         JsonSerializer<List<BankAccount>> listSerializer = new JsonSerializer<>();
         if (args.length > 0 && "populate".equals(args[0])) {
-            AccountRepositoryImpl repository = new AccountRepositoryImpl();
+            AccountRepositoryImpl repository = AccountRepositoryImpl.getInstance();
             repository.populateData();
             String json = listSerializer.toJson(repository.findAll());
             System.out.println("=== JSON des dix comptes de populateData() ===");
