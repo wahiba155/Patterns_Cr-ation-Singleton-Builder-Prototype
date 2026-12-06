@@ -59,6 +59,43 @@ public class BankAccount {
         this.status = status;
     }
 
+    public static AccountBuilder builder() {
+        return BankDirector.accountBuilder();
+    }
+
+    public static class AccountBuilder {
+        private final BankAccount bankAccount = new BankAccount();
+
+        public AccountBuilder accountId(Long accountId) {
+            bankAccount.accountId = accountId;
+            return this;
+        }
+
+        public AccountBuilder balance(double balance) {
+            bankAccount.balance = balance;
+            return this;
+        }
+
+        public AccountBuilder currency(String currency) {
+            bankAccount.currency = currency;
+            return this;
+        }
+
+        public AccountBuilder type(AccountType type) {
+            bankAccount.type = type;
+            return this;
+        }
+
+        public AccountBuilder status(AccountStatus status) {
+            bankAccount.status = status;
+            return this;
+        }
+
+        public BankAccount build() {
+            return bankAccount;
+        }
+    }
+
     @Override
     public String toString() {
         return "BankAccount{" +

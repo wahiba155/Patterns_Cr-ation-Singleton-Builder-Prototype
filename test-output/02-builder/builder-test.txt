@@ -1,0 +1,8 @@
+﻿java -cp "target/classes;target/dependency/*" net.enset.test.BuilderTest
+=== Trois facons de construire un compte ===
+Setters      : BankAccount{accountId=1, balance=10000.0, currency='MAD', type=CURRENT_ACCOUNT, status=CREATED}
+Constructeur : BankAccount{accountId=2, balance=20000.0, currency='USD', type=SAVING_ACCOUNT, status=ACTIVATED}
+Builder      : BankAccount{accountId=3, balance=30000.0, currency='MAD', type=CURRENT_ACCOUNT, status=ACTIVATED}
+Autre Builder: BankAccount{accountId=4, balance=40000.0, currency='USD', type=SAVING_ACCOUNT, status=SUSPENDED}
+OK : return this, chainage, build et cinq attributs verifies.
+Code de sortie : 0
