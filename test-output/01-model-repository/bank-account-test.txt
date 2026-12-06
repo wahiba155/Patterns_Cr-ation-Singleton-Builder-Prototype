@@ -1,6 +1,0 @@
-﻿java -cp "target/classes;target/dependency/*" net.enset.test.BankAccountTest
-=== Modele bancaire : setters et constructeur ===
-BankAccount{accountId=1, balance=10000.0, currency='MAD', type=CURRENT_ACCOUNT, status=CREATED}
-BankAccount{accountId=2, balance=25000.0, currency='USD', type=SAVING_ACCOUNT, status=ACTIVATED}
-OK : les deux comptes sont correctement initialises.
-Code de sortie : 0

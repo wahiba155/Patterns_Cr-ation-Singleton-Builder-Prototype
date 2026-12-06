@@ -3,7 +3,7 @@ package net.enset.test;
 import net.enset.model.AccountStatus;
 import net.enset.model.AccountType;
 import net.enset.model.BankAccount;
-import net.enset.model.BankDirector;
+import net.enset.builder.BankDirector;
 
 public class PrototypeTest {
     public static void main(String[] args) throws CloneNotSupportedException {

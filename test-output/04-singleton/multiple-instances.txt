@@ -1,7 +1,0 @@
-﻿java -cp "target/classes;target/dependency/*" net.enset.test.MultipleInstancesTest
-=== Avant le Singleton : trois instances ===
-premier == deuxieme : false
-deuxieme == troisieme : false
-Tailles : 10, 0, 0
-OK : objets distincts, donnees non partagees.
-Code de sortie : 0

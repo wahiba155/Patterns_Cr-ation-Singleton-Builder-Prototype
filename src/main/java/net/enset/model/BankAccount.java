@@ -1,5 +1,7 @@
 package net.enset.model;
 
+import net.enset.builder.BankDirector;
+
 public class BankAccount implements Cloneable {
     private Long accountId;
     private double balance;
